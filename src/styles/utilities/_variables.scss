@@ -1,90 +1,96 @@
-/// Increments of spacing for helper classes
-$space-amounts: (0, 1, 2, 3, 4, 5);
+@use 'sass:color';
+@use 'sass:map';
 
-/// All vertical indices available for elements
-/// Called via z-index function
-$z-index-map: (
-  body: 1,
-  banner: 50,
-  banner-icon: 51,
-  header: 100,
-  header-toggle: 101,
-  modal: 1000
-);
-
-/// All colors available for elements
-/// Called via color function
+// Brand palette. Theme roles (surface, text, border, ...) map these tokens to
+// light and dark values in _themes.scss. `primary` is steel blue, `secondary`
+// is red and `gray` is a blue-tinted neutral. Gray `jet` and primary
+// `darkest` are the same navy. The `base` tones are the brand fills; `hover`
+// and `deep` are the base and darkest tones 5% darker, for button hovers and
+// the lower end of the bar gradients.
 $color-map: (
   primary: (
-    lightest: #9cbad4,
-    light: #42688c,
+    light: #9cbad4,
+    mild: #2a5f8f,
     mid: #314f71,
     dark: #235570,
-    darkest: #163545
+    base: #42688c,
+    hover: #3a5b7b,
+    darkest: #163545,
+    deep: #102632
   ),
   secondary: (
-    light: #c63837,
-    dark: #651010
-  ),
-  school1: (
-    primary: #ff8800,
-    secondary: #0077ff
-  ),
-  school2: (
-    primary: #f0f164,
-    secondary: #3b3b63
-  ),
-  school3: (
-    primary: #a76df2,
-    secondary: #6d76f2
-  ),
-  school4: (
-    primary: #ab1818,
-    secondary: #ea4bcb
-  ),
-  school5: (
-    primary: #4dcafb,
-    secondary: #3b004f
-  ),
-  school6: (
-    primary: #b0f9f3,
-    secondary: #2cdb04
-  ),
-  type: (
-    attack: #e13927,
-    defense: #277ee1,
-    utility: #f9d500,
-    ability: #e13927,
-    character: #277ee1,
-    movement: #f9d500,
+    base: #c63837,
+    hover: #b23231
   ),
   gray: (
-    off-white: #f3f6fa,
-    light: #e8eef4,
-    mild: #dad9db,
-    straight: #c1c0c1,
-    dark: #7c8081,
-    jet: #393939,
-    off-black: #1c2021,
-  ),
-
-  mono: (
-    black: #000,
-    white: #fff
+    light: #f3f6fa,
+    mild: #b8c4d0,
+    mid: #566677,
+    dark: #2a3d4d,
+    jet: #163545
   )
 );
 
-/// Maximum width of non-full width content
-$max-width: 1280px;
+// Site roles: theme roles beyond the core nine, one `role group tone`
+// entry each. _themes.scss emits a custom property per entry in both themes.
+$site-roles-light: ();
+$site-roles-dark: ();
 
-// Number of columns generated for the grid
+// Translucent tones: the button shadow, the strip behind text on art, and the
+// modal backdrop.
+$shadow: color.change(#000, $alpha: 0.2);
+$scrim: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.75);
+$overlay: color.change(#000, $alpha: 0.8);
+
+// Media query lower bounds (mobile first)
+$small-screen: 768px;
+$medium-screen: 1024px;
+$large-screen: 1366px;
+
+// Font
+$font-family: 'Oxygen', sans-serif;
+
+// Spacing scale
+$space-xs: 5.5px;
+$space-sm: 11px;
+$space-md: 22px;
+$space-lg: 44px;
+
+// Fixed-bar geometry. The header bar is fixed and sits over the page, so the
+// shared page shell reserves no top padding ($header-height is 0). The bar is
+// 54px tall from $small-screen up (30px logo + 2 × $space-sm padding + the 1px
+// border) and 75px below it (30px logo + 2 × $space-md padding + the border).
+// The footer reserves its measured height (Layout.tsx); $footer-height is the
+// shared shell's fallback.
+$header-height: 0;
+$header-bar-height: 54px;
+$header-bar-height-mobile: 75px;
+$footer-height: 55px;
+
+// Controls: the theme toggle is $control-size, the hamburger is
+// $nav-toggle-size, buttons are $button-height.
+$control-size: 38px;
+$nav-toggle-size: 28px;
+$button-height: 44px;
+
+// Content widths and the masteries art panels
+$content-width: 1280px;
+$content-width-narrow: 1000px;
+$banner-art-width: 1200px;
+$banner-art-height: 180px;
+$banner-text-width: 350px;
+
+// Motion. $carousel-speed matches SPEED_MS in Carousel.tsx.
+$transition: all 0.3s ease-out;
+$carousel-speed: 800ms;
+
+// Grid
 $grid-columns: 12;
-$grid-gutter-width: 0;
+$grid-gutter: $space-md;
 
-// Media query upper sizes
-$screen-xs: 480px;
-$screen-sm: 768px;
-$screen-md: 1024px;
-$screen-lg: 1366px;
-$screen-xl: 1920px;
-
+// Vertical indices
+$header-container: 1010;
+$z-banner-art: 1;
+$z-banner-text: 50;
+$z-banner-footer: 51;
+$z-nav-toggle: 1;

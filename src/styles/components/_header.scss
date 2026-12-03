@@ -1,0 +1,169 @@
+@use '../utilities' as *;
+@use '../utilities/themes' as *;
+
+// Site header: a fixed brand bar with the logo, the menu and the theme
+// toggle. The bar is a brand fill in both themes, so it takes the dark
+// theme's roles. Script-toggled: .is-open on .nav__menu (Header.tsx, from the
+// menu checkbox) and .header--toggle on .header (Header.tsx, from
+// THEME_TOGGLE). The menu is a list below $small-screen and a row from it up.
+.header {
+  @include theme-dark;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(color(primary, darkest), color(primary, deep));
+  border-bottom: 1px solid color(primary, mid);
+  color: color(gray, light);
+  overflow: hidden;
+  padding: $space-md;
+  width: 100%;
+  z-index: $header-container;
+
+  &.header--alt {
+    background: color(primary, darkest);
+  }
+
+  // .header--toggle is set by Header.tsx when THEME_TOGGLE is on; it leaves
+  // room for the toggle.
+  &.header--toggle .nav__container {
+    @include breakpoint($small-screen) {
+      margin-right: $control-size + $space-sm;
+    }
+  }
+
+  @include breakpoint($small-screen) {
+    height: $header-bar-height;
+    padding: $space-sm $space-md;
+  }
+}
+
+.header__logo {
+  float: left;
+  height: 30px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    height: 30px;
+    width: auto;
+  }
+}
+
+.nav__container {
+  float: right;
+}
+
+.nav__toggle {
+  position: absolute;
+  top: $space-md;
+  right: $space-md;
+  display: block;
+  height: $nav-toggle-size;
+  width: $nav-toggle-size;
+
+  input[type='checkbox'] {
+    position: absolute;
+    cursor: pointer;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    width: 100%;
+    z-index: $z-nav-toggle;
+
+    &:checked + .nav__toggle-icon {
+      background-color: transparent;
+    }
+
+    &:checked + .nav__toggle-icon:before {
+      transform: rotate(-45deg) translate(-4px, 12px);
+    }
+
+    &:checked + .nav__toggle-icon:after {
+      transform: rotate(45deg) translate(-1px, -8px);
+    }
+
+    // The checkbox is transparent, so its focus ring shows on the icon.
+    &:focus-visible + .nav__toggle-icon {
+      outline: 2px solid theme(focus);
+      outline-offset: 2px;
+    }
+  }
+
+  @include breakpoint($small-screen) {
+    display: none;
+  }
+}
+
+.nav__toggle-icon {
+  position: absolute;
+  top: calc(50% - #{$space-xs});
+  background-color: color(gray, light);
+  display: block;
+  height: 5px;
+  transition: $transition;
+  width: 100%;
+
+  &:before,
+  &:after {
+    position: absolute;
+    background-color: color(gray, light);
+    content: '';
+    display: block;
+    height: 5px;
+    transition: $transition;
+    width: 100%;
+  }
+
+  &:before { top: -9px; }
+  &:after { top: 9px; }
+}
+
+.nav__menu {
+  display: none;
+  letter-spacing: 0.075em;
+  margin: 0;
+  text-transform: uppercase;
+
+  li {
+    display: inline-block;
+    font-weight: 700;
+    height: 30px;
+    line-height: 30px;
+    margin-left: $space-sm;
+    vertical-align: top;
+
+    a {
+      border: 1px solid transparent;
+      color: inherit;
+      font-size: 16px;
+      height: 30px;
+      line-height: 16px;
+      margin: 0;
+      padding: 6px;
+    }
+  }
+
+  &.is-open {
+    display: block;
+    margin: $space-lg 0 0;
+
+    li {
+      display: block;
+      margin: $space-md 0 0;
+    }
+  }
+
+  @include breakpoint($small-screen) {
+    display: inline-block;
+  }
+}
+
+.nav__link {
+  transition: $transition;
+
+  &:hover {
+    background-color: color(primary, base);
+    text-decoration: none;
+  }
+}

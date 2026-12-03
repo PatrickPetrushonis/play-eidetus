@@ -1,0 +1,29 @@
+@use '../utilities' as *;
+
+// Newsletter form inside the modal, which is a dark brand fill in both
+// themes; the field is a light fill with dark text.
+.newsletter__input {
+  background-color: color(gray, light);
+  border: 1px solid color(gray, mid);
+  border-radius: 0;
+  color: color(gray, jet);
+  display: inline-block;
+  font-family: inherit;
+  font-size: 16px;
+  height: $button-height;
+  margin: 0 0 $space-sm;
+  max-width: 100%;
+  padding: 0 $space-sm;
+  width: 100%;
+
+  &::placeholder {
+    color: color(gray, mid);
+    opacity: 1;
+  }
+}
+
+// Off-screen field that only a bot fills in.
+.newsletter__honeypot {
+  position: absolute;
+  left: -5000px;
+}

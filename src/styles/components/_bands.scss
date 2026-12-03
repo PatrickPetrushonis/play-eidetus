@@ -1,0 +1,48 @@
+@use '../utilities' as *;
+@use '../utilities/themes' as *;
+
+// Full-width page bands. The plain band follows the theme. The alt band and
+// the video-footer band are dark bands in both themes, so they take the dark
+// theme's roles.
+.banner__full-width {
+  position: relative;
+  border-bottom: 1px solid theme(border-subtle);
+
+  &.banner__full-width--alt {
+    @include theme-dark;
+
+    background-color: color(gray, dark);
+    color: color(gray, light);
+  }
+
+  // The first band under the video footer clears the art that overlaps it.
+  &.banner__full-width--intro {
+    padding-top: 128px;
+  }
+
+  // Zero height: the art and the heading straddle the band's top edge.
+  &.banner__full-width--video-footer {
+    @include theme-dark;
+
+    border: none;
+    color: color(gray, light);
+    z-index: $z-banner-footer;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      min-width: 1280px;
+      transform: translateX(-50%) translateY(-50%);
+      width: 100%;
+    }
+
+    h2 {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(-50%);
+      width: 100%;
+    }
+  }
+}

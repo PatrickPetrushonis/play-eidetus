@@ -1,0 +1,51 @@
+@use '../utilities' as *;
+
+// Sits in .header, inside the bar's right padding: left of the hamburger
+// below $small-screen (the bar's padding + the hamburger + $space-sm) and at
+// the padding edge from it up, where .header--toggle makes .nav__container
+// leave room for it.
+// Vertically centered in the bar: 18px is (75px bar - 1px border - 38px) / 2
+// and 8px is (54px bar - 1px border - 38px) / 2, rounded up. [data-theme] on <html> (index.html,
+// ThemeToggle.tsx) selects which icon shows.
+.theme-toggle {
+  position: absolute;
+  top: 18px;
+  right: $space-md + $nav-toggle-size + $space-sm;
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: color(gray, light);
+  cursor: pointer;
+  display: flex;
+  height: $control-size;
+  justify-content: center;
+  padding: 0;
+  transition: $transition;
+  width: $control-size;
+
+  &:hover { background-color: color(primary, base); }
+
+  @include breakpoint($small-screen) {
+    top: 8px;
+    right: $space-md;
+  }
+}
+
+.theme-toggle__icon {
+  fill: none;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 20px;
+}
+
+// The icon shows the theme a click switches to: moon in light, sun in dark.
+.theme-toggle__icon--sun { display: none; }
+
+:root[data-theme='dark'] {
+  .theme-toggle__icon--moon { display: none; }
+  .theme-toggle__icon--sun { display: block; }
+}

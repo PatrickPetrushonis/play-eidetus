@@ -1,102 +1,70 @@
+@use '../utilities' as *;
 
-/* Button */
-
-input[type="button"],
-input[type="submit"],
-input[type="reset"],
+// Filled brand buttons: the same look in both themes.
 .button {
-	background: color(secondary, light);
-	border: solid 1px color(secondary, light);
-	box-shadow: 1px 2px 4px 1px rgba(color(mono, black), 0.2);
-	color: color(mono, white);
-	cursor: pointer;
-	display: inline-block;
-	font-size: 0.8em;
-	font-weight: 700;
-	height: 44px;
-	letter-spacing: 2px;
-	line-height: 44px;
-	margin: 0 0 22px;
-	overflow: hidden;
-	padding: 0 22px;
-	text-align: center;
-	text-decoration: none;
-  	text-overflow: ellipsis;
-	text-transform: uppercase;
-	transition: all 0.3s ease-in-out;
-	//white-space: nowrap;  
+  background-color: color(secondary, base);
+  border: 1px solid color(secondary, base);
+  box-shadow: 1px 2px 4px 1px $shadow;
+  color: color(gray, light);
+  cursor: pointer;
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.8em;
+  font-weight: 700;
+  height: $button-height;
+  letter-spacing: 2px;
+  line-height: $button-height;
+  margin: 0 0 $space-md;
+  overflow: hidden;
+  padding: 0 $space-md;
+  text-align: center;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  transition: $transition;
 
-	&:hover {
-		background: lighten(color(secondary, light), 5);
-		border-color: lighten(color(secondary, light), 5);
-		box-shadow: none;
-		color: color(mono, white);
-	}
+  &:hover {
+    background-color: color(secondary, hover);
+    border-color: color(secondary, hover);
+    box-shadow: none;
+    color: color(gray, light);
+    text-decoration: none;
+  }
 
-	&.button--image {
-		background: transparent !important;
-		border: 0px;
-		height: auto;
-		margin: 0;
-		max-height: 85px;
-		max-width: 200px;
-		overflow: hidden;
-		padding: 0;
+  &.button--image {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    height: auto;
+    margin: 0;
+    max-height: 85px;
+    max-width: 200px;
+    padding: 0;
 
-		img {
-			height: auto;
-			width: 100%;
-			margin: 0;
-			padding: 0;
-		}
-	}
+    img {
+      height: auto;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
 
-	&.button--alternate {
-		border-color: color(gray, jet);
-		color: color(gray, jet);
+    &:hover {
+      background-color: transparent;
+    }
+  }
 
-		&:hover {
-			background: color(gray, jet);
-			border-color: color(gray, jet);
-			color: color(gray, off-white);
-		}
-	}
+  &.button--full-width {
+    width: 100%;
+  }
 
-	&.button__nav--primary {
-		background: color(primary, light);
-		border-color: color(primary, light);
-		box-shadow: none;
+  &.button__nav--primary {
+    background-color: color(primary, base);
+    border-color: color(primary, base);
+    box-shadow: none;
 
-		&:hover {
-			background: lighten(color(primary, light), 5);
-			border-color: lighten(color(primary, light), 5);
-			color: color(mono, white);
-		}
-	}
-
-	&.button__nav--secondary {
-		background: color(secondary, light);
-		border-color: color(secondary, light);
-		box-shadow: none;
-
-		&:hover {
-			background: lighten(color(secondary, light), 5);
-			border-color: lighten(color(secondary, light), 5);
-			color: color(mono, white);
-		}
-	}
-
-	&.button--full-width {
-		width: 100% !important;
-	}
-}
-
-.link__alt {
-	border-color: color(mono, white);
-	color: color(mono, white);
-
-	&:hover {
-		border-color: darken(color(mono, white), 20);
-		color: darken(color(mono, white), 20);
-	}
+    &:hover {
+      background-color: color(primary, hover);
+      border-color: color(primary, hover);
+    }
+  }
 }

@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useElementHeight } from '../hooks/useElementHeight'
 import Footer from './Footer'
 import Header from './Header'
 
@@ -9,29 +10,29 @@ type LayoutProps = {
 }
 
 const Layout = ({ children, headerClass, homePath = '' }: LayoutProps) => {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  // Pad the main content by the footer height so the footer never covers it.
-  useLayoutEffect(() => {
-    const adjustPadding = () => {
-      const container = containerRef.current
-      const footer = container?.querySelector<HTMLElement>('#footer')
-
-      if (container && footer) container.style.paddingBottom = `${footer.offsetHeight - 1}px`
-    }
-
-    adjustPadding()
-    window.addEventListener('resize', adjustPadding)
-
-    return () => window.removeEventListener('resize', adjustPadding)
-  }, [])
+  const [footerRef, footerHeight] = useElementHeight<HTMLDivElement>()
 
   return (
-    <div id="main-container" className="main-container" ref={containerRef}>
-      <Header path={homePath} className={headerClass} />
-      <div className="content">{children}</div>
-      <Footer />
-    </div>
+    <>
+      {/* .main-container is position: relative, which the footer's
+          position: absolute; bottom: 0 resolves against. */}
+      <div className="main-container">
+        <div id="main-content" className="main-content">
+          <Header path={homePath} className={headerClass} />
+
+          <div className="content">{children}</div>
+
+          <Footer ref={footerRef} />
+        </div>
+      </div>
+
+      {/* The footer is out of normal flow, so this rule reserves its measured
+          height below the content. It is a stylesheet rule, not an inline
+          style on #main-content. */}
+      {footerHeight > 0 && (
+        <style id="footer-padding-style">{`#main-content { padding-bottom: ${footerHeight}px; }`}</style>
+      )}
+    </>
   )
 }
 

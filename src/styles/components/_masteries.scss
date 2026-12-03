@@ -1,0 +1,130 @@
+@use '../utilities' as *;
+@use '../utilities/themes' as *;
+
+// Masteries panels: the art sits above the text on a brand fill below
+// $small-screen, and from it up the text is a strip over the art. The panel
+// is dark in both themes, so it takes the dark theme's roles. The art's
+// offset differs per image below $small-screen; from it up the art is
+// centered, or mirrored when the panel is flipped.
+.banner__content {
+  @include theme-dark;
+
+  position: relative;
+  background-color: color(primary, mid);
+  color: color(gray, light);
+  height: auto;
+  margin: 0 0 $space-md;
+  overflow: hidden;
+  padding: 200px $space-md 0;
+
+  &:not(.banner__content--flip) .banner__art {
+    @include breakpoint($small-screen) {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  &.banner__content--flip .banner__art {
+    @include breakpoint($small-screen) {
+      right: 50%;
+      left: auto;
+      transform: scaleX(-1) translateX(-50%);
+    }
+  }
+
+  &:not(.banner__content--flip) .banner__text {
+    @include breakpoint($small-screen) {
+      right: $space-md;
+      text-align: right;
+    }
+
+    @include breakpoint($medium-screen) {
+      right: 100px;
+    }
+
+    @include breakpoint($large-screen) {
+      right: 130px;
+    }
+  }
+
+  &.banner__content--flip .banner__text {
+    @include breakpoint($small-screen) {
+      left: $space-md;
+    }
+
+    @include breakpoint($medium-screen) {
+      left: 100px;
+    }
+
+    @include breakpoint($large-screen) {
+      left: 130px;
+    }
+  }
+
+  @include breakpoint($small-screen) {
+    background-color: transparent;
+    height: $banner-art-height;
+    padding: 0 $space-md;
+  }
+}
+
+.banner__art {
+  position: absolute;
+  top: 0;
+  background-position: center center;
+  background-size: cover;
+  display: block;
+  height: $banner-art-height;
+  width: $banner-art-width;
+  z-index: $z-banner-art;
+}
+
+.banner__content--byoh .banner__art {
+  left: 60%;
+  background-image: url('/img/banner-content-byoh.png');
+  transform: translateX(-60%);
+}
+
+.banner__content--deck .banner__art {
+  left: 50%;
+  background-image: url('/img/banner-content-deck.png');
+  transform: translateX(-50%);
+}
+
+.banner__content--resource .banner__art {
+  left: 50%;
+  background-image: url('/img/banner-content-resource.png');
+  transform: translateX(-50%);
+}
+
+.banner__content--team .banner__art {
+  left: 35%;
+  background-image: url('/img/banner-content-team.png');
+  transform: translateX(-35%);
+}
+
+.banner__content--twitch .banner__art {
+  left: 30%;
+  background-image: url('/img/banner-content-twitch.png');
+  transform: translateX(-30%);
+}
+
+.banner__text {
+  @include breakpoint($small-screen) {
+    position: absolute;
+    top: 0;
+    background: linear-gradient(to right, transparent, $scrim, transparent);
+    height: 100%;
+    padding: $space-md 0 0;
+    width: $banner-text-width;
+    z-index: $z-banner-text;
+
+    p {
+      font-size: 14px;
+    }
+  }
+}
+
+.banner__subname {
+  color: theme(text-muted);
+}

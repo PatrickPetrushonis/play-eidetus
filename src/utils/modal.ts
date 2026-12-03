@@ -42,6 +42,6 @@ export const openModal = (id: string) => {
 
   const content = document.querySelector(`[data-modal-content="${id}"]`)
   modal.setContent(
-    content ? content.innerHTML : '<h2 class="text-center text-upper">Unable to load content</h2>',
+    content ? content.innerHTML : '<h2 class="center text-upper">Unable to load content</h2>',
   )
 }

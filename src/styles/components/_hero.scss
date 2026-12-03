@@ -1,0 +1,83 @@
+@use '../utilities' as *;
+
+// Hero: a full-height poster below $small-screen and the looping video from
+// it up. The art and the logo are the same in both themes.
+.banner {
+  position: relative;
+  cursor: default;
+  height: 90vh;
+  min-height: 400px;
+  overflow: hidden;
+  padding: $header-bar-height-mobile 0 0;
+  text-align: center;
+  width: 100%;
+
+  @include breakpoint($small-screen) {
+    height: auto;
+    min-height: 0;
+    padding: $header-bar-height 0 0;
+  }
+}
+
+.banner__hero--image {
+  position: absolute;
+  top: 50%;
+  left: 25%;
+  background-image: url('/img/hero-mobile.jpg');
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100%;
+  min-width: 100%;
+  transform: translateX(-25%) translateY(-50%);
+
+  @include breakpoint($small-screen) {
+    display: none;
+  }
+}
+
+.banner__hero--video {
+  position: relative;
+  display: none;
+  height: auto;
+  min-width: 100%;
+  width: 100%;
+
+  @include breakpoint($small-screen) {
+    display: block;
+  }
+}
+
+.banner__overlay {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, color(primary, darkest), transparent, transparent);
+  min-height: 100%;
+  min-width: 100%;
+}
+
+.banner__logo {
+  margin: 25vh auto 0;
+
+  img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-width: 1920px;
+    width: 90%;
+  }
+
+  @include breakpoint($small-screen) {
+    margin-top: 100px;
+
+    img {
+      width: 50%;
+    }
+  }
+}
+
+.banner__overlay--button-container {
+  position: relative;
+  margin: $space-md auto 0;
+}

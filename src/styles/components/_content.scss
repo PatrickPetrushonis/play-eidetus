@@ -1,62 +1,60 @@
+@use '../utilities' as *;
 
-.main-container {
-	height: 100%;
-	min-height: 100vh;
-	overflow: hidden;
-	position: relative;
+// The page content wrapper and the blocks inside a band.
+// overflow-x: clip keeps the oversized band art from widening the page and,
+// unlike overflow: hidden, leaves the art that straddles a band edge visible.
+.content {
+  overflow-x: clip;
 }
 
-.content {
-	
-	&.content--main {
-		background-color: color(primary, light);
-		color: color(mono, white);
-		text-align: center;
-	}
+// scroll-margin-top keeps the fixed header clear of an in-page link target
+// (scrollToAnchor in utils/scroll.ts).
+.content__container {
+  margin: 0 auto;
+  max-width: $content-width;
+  padding: $space-lg $space-md;
+  scroll-margin-top: $header-bar-height-mobile;
 
-	&.content--alt {
-		background-color: color(gray, jet);
-		color: color(mono, white);
-		margin: 0;
-		text-align: center;
-	}
+  &.content__container--narrow {
+    max-width: $content-width-narrow;
+  }
 
-	&.content--top { padding: 70px 0 0; }
+  @include breakpoint($small-screen) {
+    scroll-margin-top: $header-bar-height;
+  }
+}
 
-	.content__container {
-		margin: 0 auto;
-		max-width: $max-width;
-		padding: 44px 22px;
-	}
+.content__image {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
 
-	.content__image {
-		height: 100%;
-		overflow: hidden;
-		position: relative;
+  img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+}
 
-		img {
-			height: auto;
-			width: 100%;
-		}
+.content__brand {
+  display: block;
+  height: auto;
+  margin: 0 auto $space-md;
+  max-width: 300px;
+  width: 100%;
+}
 
-		&.content__image--vertical img {
-			height: 100%;
-			left: 50%;
-			position: absolute;
-			transform: translateX(-50%);
-			width: auto;
-		}
-	}
+.content__links {
+  margin: 0 0 $space-md;
+  text-align: center;
+}
 
-	.content__brand {
-		display: block; 
-		height: auto; 
-		margin: 0 auto; 
-		max-width: 300px; 
-		width: 100%
-	}
+.content__subhead {
+  margin: 0 0 $space-md;
+  text-transform: uppercase;
+}
 
-	@include breakpoint($screen-sm) {
-		&.content--top { padding: 73px 0 0; }
-	}
+.content__kicker {
+  margin: 0;
+  text-transform: uppercase;
 }

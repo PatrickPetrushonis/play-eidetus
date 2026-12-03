@@ -1,0 +1,14 @@
+@use '../utilities' as *;
+
+// Centered in .main-container, which is position: relative.
+.not-found {
+  position: absolute;
+  top: 50%;
+  text-align: center;
+  transform: translateY(-50%);
+  width: 100%;
+
+  .button {
+    margin-top: $space-md;
+  }
+}

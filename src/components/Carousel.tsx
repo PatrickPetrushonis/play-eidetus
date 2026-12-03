@@ -1,43 +1,41 @@
-import { Children, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Children, useEffect, useState, type ReactNode } from 'react'
 
 const AUTOPLAY_MS = 10000
 const SPEED_MS = 800
-const MARGIN = 10
+
+// One class per stage position, so every class name is a complete string. The
+// stylesheet moves the stage by one slide width per position (_carousel.scss);
+// a carousel holds at most five slides plus the clone of the first.
+const POSITION_CLASSES = [
+  'is-position-0',
+  'is-position-1',
+  'is-position-2',
+  'is-position-3',
+  'is-position-4',
+  'is-position-5',
+]
 
 type CarouselProps = {
   children: ReactNode
+  label: string
 }
 
 // One slide at a time, looping, autoplaying every 10 seconds and pausing while
-// hovered. Uses the owl-carousel class names so the owl stylesheet applies.
-const Carousel = ({ children }: CarouselProps) => {
+// hovered or focused; autoplay is off when the operating system asks for
+// reduced motion. Uses the owl-carousel class names so the owl stylesheet
+// applies.
+const Carousel = ({ children, label }: CarouselProps) => {
   const slides = Children.toArray(children)
   const count = slides.length
-  const rootRef = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(0)
   const [position, setPosition] = useState(0)
   const [animated, setAnimated] = useState(true)
   const [paused, setPaused] = useState(false)
 
-  useLayoutEffect(() => {
-    const root = rootRef.current
-
-    if (!root) return
-
-    const measure = () => setWidth(root.clientWidth)
-
-    measure()
-
-    const observer = new ResizeObserver(measure)
-
-    observer.observe(root)
-
-    return () => observer.disconnect()
-  }, [])
-
   // Advance after the autoplay delay; restarts after every slide change.
   useEffect(() => {
-    if (paused || count < 2) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (paused || reduced || count < 2) return
 
     const timer = setTimeout(() => {
       setAnimated(true)
@@ -73,32 +71,33 @@ const Carousel = ({ children }: CarouselProps) => {
     setPosition(index)
   }
 
-  const itemStyle = { width: Math.max(width - MARGIN, 0), marginRight: MARGIN, flex: 'none' } as const
+  const positionClass = POSITION_CLASSES[Math.min(position, POSITION_CLASSES.length - 1)]
 
   return (
     <div
-      ref={rootRef}
       className="owl-carousel owl-theme owl-loaded"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
       <div className="owl-stage-outer">
-        <div
-          className="owl-stage"
-          style={{
-            display: 'flex',
-            width: (count + 1) * width,
-            transform: `translate3d(${-position * width}px, 0, 0)`,
-            transition: animated ? `transform ${SPEED_MS}ms ease` : 'none',
-          }}
-        >
+        <div className={animated ? `owl-stage ${positionClass}` : `owl-stage ${positionClass} is-instant`}>
           {slides.map((slide, index) => (
-            <div className={`owl-item${index === position % count ? ' active' : ''}`} style={itemStyle} key={index}>
+            <div
+              className={index === position % count ? 'owl-item active' : 'owl-item'}
+              role="group"
+              aria-roledescription="slide"
+              key={index}
+            >
               {slide}
             </div>
           ))}
           {count > 0 && (
-            <div className="owl-item cloned" style={itemStyle} key="clone">
+            <div className="owl-item cloned" aria-hidden="true" key="clone">
               {slides[0]}
             </div>
           )}
@@ -108,7 +107,7 @@ const Carousel = ({ children }: CarouselProps) => {
         {slides.map((_, index) => (
           <button
             type="button"
-            className={`owl-dot${index === position % count ? ' active' : ''}`}
+            className={index === position % count ? 'owl-dot active' : 'owl-dot'}
             aria-label={`Slide ${index + 1}`}
             onClick={() => goTo(index)}
             key={index}

@@ -1,0 +1,62 @@
+@use '../utilities' as *;
+
+// Carousel: the stylesheet from the owl carousel package supplies the base
+// look; these rules size the slides and move the stage. Script-toggled, all
+// set by Carousel.tsx: .is-position-0, .is-position-1, .is-position-2,
+// .is-position-3, .is-position-4 and .is-position-5 (the slide in view, one
+// slide width of travel each), .is-instant (the jump back to the first slide,
+// without a transition) and .active (the current slide's dot).
+.owl-stage {
+  display: flex;
+  // Moves on transform alone, at the speed Carousel.tsx waits before it
+  // resets the loop; $transition would also animate unrelated properties.
+  transition: transform $carousel-speed ease;
+
+  &.is-instant {
+    transition: none;
+  }
+
+  &.is-position-0 { transform: translate3d(0, 0, 0); }
+  &.is-position-1 { transform: translate3d(-100%, 0, 0); }
+  &.is-position-2 { transform: translate3d(-200%, 0, 0); }
+  &.is-position-3 { transform: translate3d(-300%, 0, 0); }
+  &.is-position-4 { transform: translate3d(-400%, 0, 0); }
+  &.is-position-5 { transform: translate3d(-500%, 0, 0); }
+}
+
+// Every slide is as wide as the carousel; the padding is the gap to the next.
+.owl-item {
+  flex: none;
+  padding-right: $space-sm;
+  width: 100%;
+}
+
+// Each dot is a $control-size hit area around a 6px mark (10px when active).
+// The dots sit on a band in either theme, so they read from the roles. This
+// selector has the owl theme's specificity and wins by load order: main.tsx
+// imports the owl stylesheets before this one.
+.owl-theme .owl-dots .owl-dot {
+  align-items: center;
+  display: inline-flex;
+  height: $control-size;
+  justify-content: center;
+  width: $control-size;
+
+  span {
+    background: theme(border-strong);
+    height: 6px;
+    margin: 0;
+    transition: $transition;
+    width: 6px;
+  }
+
+  &.active span {
+    background: theme(text);
+    height: 10px;
+    width: 10px;
+  }
+
+  &:hover span {
+    background: theme(link);
+  }
+}

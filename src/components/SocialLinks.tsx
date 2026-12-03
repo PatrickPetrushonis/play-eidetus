@@ -1,18 +1,18 @@
 const LINKS = [
-  { href: 'https://www.facebook.com/eidetus', icon: 'facebook' },
-  { href: 'https://www.instagram.com/eidetus/', icon: 'instagram' },
-  { href: 'https://twitter.com/eidetus', icon: 'twitter' },
-  { href: 'https://www.youtube.com/channel/UCfYoz2i0xDxTJ7hoYtRK5Tw', icon: 'youtube' },
-  { href: 'https://www.reddit.com/r/Eidetus/', icon: 'reddit' },
+  { href: 'https://www.facebook.com/eidetus', icon: 'facebook', label: 'Facebook' },
+  { href: 'https://www.instagram.com/eidetus/', icon: 'instagram', label: 'Instagram' },
+  { href: 'https://twitter.com/eidetus', icon: 'twitter', label: 'Twitter' },
+  { href: 'https://www.youtube.com/channel/UCfYoz2i0xDxTJ7hoYtRK5Tw', icon: 'youtube', label: 'YouTube' },
+  { href: 'https://www.reddit.com/r/Eidetus/', icon: 'reddit', label: 'Reddit' },
 ]
 
 const SocialLinks = () => (
-  <div className="marg-bottom-2 text-center">
-    <ul className="buttons">
+  <div className="content__links">
+    <ul className="social__list">
       {LINKS.map((link) => (
         <li key={link.icon}>
-          <a className="footer__social-link" target="_blank" href={link.href}>
-            <img src={`/img/icon-social-${link.icon}.png`} />
+          <a className="social__link" target="_blank" rel="noopener noreferrer" href={link.href}>
+            <img src={`/img/icon-social-${link.icon}.png`} alt={link.label} />
           </a>
         </li>
       ))}

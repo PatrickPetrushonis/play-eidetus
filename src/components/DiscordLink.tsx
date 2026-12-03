@@ -1,7 +1,7 @@
 const DiscordLink = () => (
-  <div className="marg-bottom-2 text-center">
-    <a style={{ border: 'none' }} href="https://discord.gg/96m82GC" target="_blank">
-      <img src="/img/logo_discord.png" style={{ width: '200px', height: 'auto' }} />
+  <div className="content__links">
+    <a href="https://discord.gg/96m82GC" target="_blank" rel="noopener noreferrer">
+      <img className="discord__logo" src="/img/logo_discord.png" alt="Join the Eidetus Discord" />
     </a>
   </div>
 )

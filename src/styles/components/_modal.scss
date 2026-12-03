@@ -1,0 +1,54 @@
+@use '../utilities' as *;
+@use '../utilities/themes' as *;
+
+// Overrides for the tingle modal. The tingle package builds its elements at
+// runtime; utils/modal.ts adds .tingle-modal--video for the trailer. The box is
+// a dark brand fill in both themes, so it takes the dark theme's roles.
+// The rules below with the tingle package's own specificity (.tingle-modal,
+// .tingle-modal-box, .tingle-modal__close) win by load order: main.tsx imports
+// the tingle stylesheet before this one.
+.tingle-modal {
+  background: $overlay;
+}
+
+.tingle-modal--video .tingle-modal-box__content {
+  max-width: 100%;
+  padding: 0;
+}
+
+.tingle-modal-box {
+  @include theme-dark;
+
+  background-color: color(primary, dark);
+  color: color(gray, light);
+  max-width: 800px;
+}
+
+.tingle-modal-box__content {
+  .video-modal__container {
+    position: relative;
+    padding-top: 56.25%;
+  }
+
+  // The shared base sets min-height and height on every iframe with
+  // !important; the trailer fills its 16:9 box instead.
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100% !important;
+    min-height: 0 !important;
+    width: 100%;
+  }
+}
+
+.tingle-modal__close {
+  height: 60px;
+  line-height: 60px;
+}
+
+.modal__title {
+  margin: 0 0 $space-lg;
+  text-align: center;
+  text-transform: uppercase;
+}

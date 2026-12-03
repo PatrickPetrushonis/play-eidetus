@@ -1,46 +1,36 @@
-
-// Gemerate helper classes for padding and margin modifiers
-@include generate_space_helpers();
-
-/// Generates helper classes for each color
-@each $category, $color in $color-map {
-  @each $label, $value in $color {
-    .color__#{$label}--text { color: $value !important; }
-    .color__#{$label}--border { border-color: $value !important; }
-    .color__#{$label}--bg { background-color: $value !important; }
-  }
-}
+@use 'mixins' as *;
+@use 'variables' as *;
 
 .mobile-only {
-	@include breakpoint($screen-sm) { display: none; }
+  @include breakpoint($small-screen) { display: none; }
 }
 
 .hide-on-mobile {
-	display: none;
+  display: none;
 
-	@include breakpoint($screen-sm) { display: block; }
+  @include breakpoint($small-screen) { display: block; }
+}
+
+.hide-on-mobile__inline {
+  display: none;
+
+  @include breakpoint($small-screen) { display: inline-block; }
 }
 
 .hide {
-	display: none !important;
+  display: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
-.bold {
-	font-weight: 700;
+.center {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
 }
 
-.opacity-50 {
-	opacity: 0.5;
-}
-
-.text-center {
-	text-align: center;
-}
-
-.text-right {
-	text-align: right;
-}
-
-.text-upper {
-	text-transform: uppercase;
+@each $side in top, right, bottom, left {
+  .marg-#{$side}-0 { margin-#{$side}: 0 !important; }
+  .pad-#{$side}-0 { padding-#{$side}: 0 !important; }
 }
