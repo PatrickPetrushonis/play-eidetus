@@ -2,10 +2,10 @@
 
 // Filled brand buttons: the same look in both themes.
 .button {
-  background-color: color(secondary, base);
-  border: 1px solid color(secondary, base);
+  background-color: color(accent, light);
+  border: 1px solid color(accent, light);
   box-shadow: 1px 2px 4px 1px $shadow;
-  color: color(gray, light);
+  color: color(mono, paper);
   cursor: pointer;
   display: inline-block;
   font-family: inherit;
@@ -24,10 +24,10 @@
   transition: $transition;
 
   &:hover {
-    background-color: color(secondary, hover);
-    border-color: color(secondary, hover);
+    background-color: color(accent, light-hover);
+    border-color: color(accent, light-hover);
     box-shadow: none;
-    color: color(gray, light);
+    color: color(mono, paper);
     text-decoration: none;
   }
 
@@ -58,13 +58,14 @@
   }
 
   &.button__nav--primary {
-    background-color: color(primary, base);
-    border-color: color(primary, base);
+    background-color: color(brand, light);
+    border-color: color(brand, light);
     box-shadow: none;
 
     &:hover {
-      background-color: color(primary, hover);
-      border-color: color(primary, hover);
+      background-color: color(brand, light-hover);
+      border-color: color(brand, light-hover);
+      color: color(mono, paper);
     }
   }
 }

@@ -1,26 +1,17 @@
 @use 'sass:color';
 @use 'sass:map';
 
-// Brand palette. Theme roles (surface, text, border, ...) map these tokens to
-// light and dark values in _themes.scss. `primary` is steel blue, `secondary`
-// is red and `gray` is a blue-tinted neutral. Gray `jet` and primary
-// `darkest` are the same navy. The `base` tones are the brand fills; `hover`
-// and `deep` are the base and darkest tones 5% darker, for button hovers and
-// the lower end of the bar gradients.
+// Palette. The site's own colors are `brand`, `accent`, `neutral` and `mono`,
+// each value unchanged, and every rule takes its colors from them. `primary`
+// and `gray` hold the tones that _themes.scss reads for the theme roles
+// (surface, text, link, ...): gray `jet` and brand `darkest` are the same
+// navy, and primary `light` and gray `light` are the same pale. The
+// `-hover`, `-lighter` and `-darker` tones are the lighten() and darken()
+// results the site used, and `pale-dark` is its link hover.
 $color-map: (
   primary: (
-    light: #9cbad4,
-    mild: #2a5f8f,
-    mid: #314f71,
-    dark: #235570,
-    base: #42688c,
-    hover: #3a5b7b,
-    darkest: #163545,
-    deep: #102632
-  ),
-  secondary: (
-    base: #c63837,
-    hover: #b23231
+    light: #f3f6fa,
+    mild: #2a5f8f
   ),
   gray: (
     light: #f3f6fa,
@@ -28,6 +19,33 @@ $color-map: (
     mid: #566677,
     dark: #2a3d4d,
     jet: #163545
+  ),
+  brand: (
+    lightest: #9cbad4,
+    light: #42688c,
+    light-hover: #4a759d,
+    mid: #314f71,
+    dark: #235570,
+    darkest: #163545,
+    darkest-lighter: #22536c,
+    darkest-darker: #0a171e
+  ),
+  accent: (
+    light: #c63837,
+    light-hover: #cd4b4a
+  ),
+  neutral: (
+    pale: #f3f6fa,
+    pale-dark: #abc0dc,
+    light: #e8eef4,
+    mild: #dad9db,
+    dark: #7c8081,
+    jet: #393939,
+    straight: #c1c0c1
+  ),
+  mono: (
+    ink: #000000,
+    paper: #ffffff
   )
 );
 
@@ -36,11 +54,17 @@ $color-map: (
 $site-roles-light: ();
 $site-roles-dark: ();
 
-// Translucent tones: the button shadow, the strip behind text on art, and the
-// modal backdrop.
-$shadow: color.change(#000, $alpha: 0.2);
-$scrim: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.75);
-$overlay: color.change(#000, $alpha: 0.8);
+// Translucent tones: the button shadow, the strip behind text on art, the
+// modal backdrop, the alt band, the masteries panel, the page gradient and the
+// nav link hover.
+$shadow: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.2);
+$scrim: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.4);
+$overlay: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.8);
+$band-alt: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.5);
+$panel: color.change(map.get(map.get($color-map, brand), mid), $alpha: 0.6);
+$page-edge: color.change(map.get(map.get($color-map, brand), darkest-darker), $alpha: 0.9);
+$page-center: color.change(map.get(map.get($color-map, brand), darkest), $alpha: 0.5);
+$nav-hover: color.change(map.get(map.get($color-map, neutral), straight), $alpha: 0.5);
 
 // Media query lower bounds (mobile first)
 $small-screen: 768px;

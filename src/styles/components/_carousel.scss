@@ -43,7 +43,7 @@
   width: $control-size;
 
   span {
-    background: theme(border-strong);
+    background: color(neutral, dark);
     height: 6px;
     margin: 0;
     transition: $transition;
@@ -51,12 +51,12 @@
   }
 
   &.active span {
-    background: theme(text);
+    background: color(neutral, light);
     height: 10px;
     width: 10px;
   }
 
   &:hover span {
-    background: theme(link);
+    background: color(neutral, mild);
   }
 }

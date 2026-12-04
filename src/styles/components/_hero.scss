@@ -4,6 +4,7 @@
 // it up. The art and the logo are the same in both themes.
 .banner {
   position: relative;
+  color: color(neutral, jet);
   cursor: default;
   height: 90vh;
   min-height: 400px;
@@ -52,7 +53,7 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  background: linear-gradient(to bottom, color(primary, darkest), transparent, transparent);
+  background: linear-gradient(to bottom, color(brand, darkest), transparent, transparent);
   min-height: 100%;
   min-width: 100%;
 }

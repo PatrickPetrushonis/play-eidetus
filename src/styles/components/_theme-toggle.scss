@@ -24,7 +24,7 @@
   transition: $transition;
   width: $control-size;
 
-  &:hover { background-color: color(primary, base); }
+  &:hover { background-color: color(brand, light); }
 
   @include breakpoint($small-screen) {
     top: 8px;

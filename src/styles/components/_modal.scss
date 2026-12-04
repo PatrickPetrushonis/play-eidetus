@@ -11,6 +11,13 @@
   background: $overlay;
 }
 
+// .tingle-enabled is set on <body> by the tingle package while a modal is
+// open (utils/modal.ts opens it); the page behind the modal is the solid
+// darkest brand fill, over the html image and the body gradient.
+body.tingle-enabled {
+  background: color(brand, darkest) !important;
+}
+
 .tingle-modal--video .tingle-modal-box__content {
   max-width: 100%;
   padding: 0;
@@ -19,7 +26,7 @@
 .tingle-modal-box {
   @include theme-dark;
 
-  background-color: color(primary, dark);
+  background-color: color(brand, dark);
   color: color(gray, light);
   max-width: 800px;
 }

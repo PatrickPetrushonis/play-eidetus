@@ -3,10 +3,10 @@
 // Newsletter form inside the modal, which is a dark brand fill in both
 // themes; the field is a light fill with dark text.
 .newsletter__input {
-  background-color: color(gray, light);
+  background-color: color(mono, paper);
   border: 1px solid color(gray, mid);
   border-radius: 0;
-  color: color(gray, jet);
+  color: color(neutral, jet);
   display: inline-block;
   font-family: inherit;
   font-size: 16px;

@@ -6,12 +6,12 @@
 // theme's roles.
 .banner__full-width {
   position: relative;
-  border-bottom: 1px solid theme(border-subtle);
+  border-bottom: 1px solid color(brand, lightest);
 
   &.banner__full-width--alt {
     @include theme-dark;
 
-    background-color: color(gray, dark);
+    background-color: $band-alt;
     color: color(gray, light);
   }
 

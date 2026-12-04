@@ -9,8 +9,8 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  background: linear-gradient(color(primary, darkest), color(primary, deep));
-  border-top: 1px solid color(primary, mid);
+  background: linear-gradient(color(brand, darkest-lighter), color(brand, darkest-darker));
+  border-top: 1px solid color(brand, lightest);
   color: color(gray, light);
   overflow: hidden;
   padding: $space-md 0;

@@ -12,16 +12,16 @@
   position: fixed;
   top: 0;
   left: 0;
-  background: linear-gradient(color(primary, darkest), color(primary, deep));
-  border-bottom: 1px solid color(primary, mid);
-  color: color(gray, light);
+  background: linear-gradient(color(brand, darkest-darker), color(brand, darkest-lighter));
+  border-bottom: 1px solid color(brand, lightest);
+  color: color(mono, paper);
   overflow: hidden;
   padding: $space-md;
   width: 100%;
   z-index: $header-container;
 
   &.header--alt {
-    background: color(primary, darkest);
+    background: color(brand, darkest);
   }
 
   // .header--toggle is set by Header.tsx when THEME_TOGGLE is on; it leaves
@@ -98,7 +98,7 @@
 .nav__toggle-icon {
   position: absolute;
   top: calc(50% - #{$space-xs});
-  background-color: color(gray, light);
+  background-color: color(mono, paper);
   display: block;
   height: 5px;
   transition: $transition;
@@ -107,7 +107,7 @@
   &:before,
   &:after {
     position: absolute;
-    background-color: color(gray, light);
+    background-color: color(mono, paper);
     content: '';
     display: block;
     height: 5px;
@@ -163,7 +163,7 @@
   transition: $transition;
 
   &:hover {
-    background-color: color(primary, base);
+    background-color: $nav-hover;
     text-decoration: none;
   }
 }

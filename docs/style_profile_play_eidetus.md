@@ -55,9 +55,9 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`, `base`, `hover`, `darkest`, `deep`), `secondary` (`base`, `hover`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Palette | `$color-map`: the site's own colors in `brand` (`lightest`, `light`, `light-hover`, `mid`, `dark`, `darkest`, `darkest-lighter`, `darkest-darker`), `accent` (`light`, `light-hover`), `neutral` (`pale`, `pale-dark`, `light`, `mild`, `dark`, `jet`, `straight`) and `mono` (`ink`, `paper`); the role tones in `primary` (`light`, `mild`) and `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
-| Translucent tones | `$shadow`, `$scrim`, `$overlay` |
+| Translucent tones | `$shadow`, `$scrim`, `$overlay`, `$band-alt`, `$panel`, `$page-edge`, `$page-center`, `$nav-hover` |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
@@ -80,6 +80,8 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 `color()` applies to `.header`, `.footer`, `.banner__overlay`, `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content`, `.tingle-modal-box`, anything inside them, and the brand fills `.button` and `.newsletter__input`. `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content` and `.tingle-modal-box` are dark in both themes: each takes the dark roles with `@include theme-dark`.
 
+Text shadow: `.banner__text` keeps the `1px 1px` black shadow the original `.banner__inner` had from `$small-screen` up (guide 9.1.4); `components/_masteries.scss` holds it.
+
 ## 3.2 Roles
 
 | Role | Purpose | Light | Dark |
@@ -87,8 +89,8 @@ The footer height reserved below the content is measured at runtime by `useEleme
 | `surface` | Page background | gray-light `#f3f6fa` | gray-jet `#163545` |
 | `text` | Body text | gray-jet `#163545` | gray-light `#f3f6fa` |
 | `text-muted` | Secondary text | gray-mid `#566677` | gray-mild `#b8c4d0` |
-| `link` | Link text | primary-mild `#2a5f8f` | primary-light `#9cbad4` |
-| `focus` | Focus outline | primary-mild `#2a5f8f` | primary-light `#9cbad4` |
+| `link` | Link text | primary-mild `#2a5f8f` | primary-light `#f3f6fa` |
+| `focus` | Focus outline | primary-mild `#2a5f8f` | primary-light `#f3f6fa` |
 | `border` | Structural lines | gray-mid `#566677` | gray-mid `#566677` |
 | `border-subtle` | Dividers, band borders | gray-mild `#b8c4d0` | gray-dark `#2a3d4d` |
 | `border-strong` | Borders that signal state | gray-mid `#566677` | gray-mild `#b8c4d0` |
@@ -104,13 +106,40 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 11.89, 5.44, 6.19 | 11.89, 7.27, 6.38 |
-| `focus`, `border-strong`, `fill-strong` | 3 | 6.19, 5.44, 11.89 | 6.38, 7.27, **2.19** |
+| `text`, `text-muted`, `link` | 4.5 | 11.89, 5.44, 6.19 | 11.89, 7.27, 11.89 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 6.19, 5.44, 11.89 | 11.89, 7.27, **2.19** |
 | `border`, `border-subtle` | none (structural) | 5.44, 1.64 | 2.19, 1.15 |
 
-Light text (`#f3f6fa`) on the brand fills: 4.82:1 on the button red `#c63837`, 5.40:1 on the nav fill `#42688c` (and on the nav link hover), 6.54:1 on the nav fill's hover `#3a5b7b`, 5.71:1 on the red's hover `#b23231`, 7.44:1 on the modal box `#235570`, 7.79:1 on the masteries fill `#314f71`, 11.89:1 on the bars `#163545` and 14.40:1 at their darker end `#102632`. On the alt band `#2a3d4d` the dark roles give text 10.34:1, muted text 6.32:1 and links 5.55:1. Text over band art is read against `$scrim`; the checker reads roles only, so that contrast is a visual review.
+The site's colors are its original colors, unchanged (3.6.1); these ratios are measured, not fitted. White (`#ffffff`) on the button red `#c63837` is 5.22:1 and on its hover `#cd4b4a` 4.47:1; on the nav fill `#42688c` 5.85:1 and on its hover `#4a759d` 4.86:1; on the header gradient 18.19:1 at `#0a171e` and 8.33:1 at `#22536c`. Off-white (`#f3f6fa`) on the modal box `#235570` is 7.44:1, on the masteries fill `#314f71` 7.79:1 (the panel is that color at 0.6 over the page) and on the footer ends 11.89:1. Text over band art, over the alt band (`$band-alt`) and over the page gradient is read against translucent fills the checker does not resolve, so that contrast is a visual review. The `.banner` text `#393939` and the newsletter input text `#393939` sit on white or on art, as in the original.
 
 Exempt role: dark `fill-strong` (2.19:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
+
+## 3.6 Color audit exceptions
+
+Each row is a selector the original wrote that the new stylesheet names differently; the colors are unchanged and sit on the replacement rule.
+
+| Selector and property | Reason |
+|---|---|
+| `#mce-EMAIL { color }` | The newsletter input is `.newsletter__input`; it keeps `#393939` (`neutral` `jet`). |
+| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__link:hover`, `$nav-hover` (`#c1c0c1` at 0.5); the one `.button` in the nav is not a `.nav__link`. |
+| `input[type=button] { * }` | The site's buttons are `.button` (`button`, `input[type=submit]`); `.button` holds the same colors. |
+| `input[type=button]:hover { * }` | As above, for the hover. |
+| `input[type=button].button__nav--primary { * }` | As above; `.button.button__nav--primary` holds the same colors. |
+| `input[type=button].button__nav--primary:hover { * }` | As above, for the hover. |
+| `input[type=submit] { * }` | As above. |
+| `input[type=submit]:hover { * }` | As above, for the hover. |
+| `input[type=submit].button__nav--primary { * }` | As above. |
+| `input[type=submit].button__nav--primary:hover { * }` | As above, for the hover. |
+| `.banner__content--byoh .banner__inner { background }` | The element is `.banner__text`; it keeps `$scrim` (`#000000` at 0.4) from `$small-screen` up. |
+| `.banner__content--deck .banner__inner { background }` | As above. |
+| `.banner__content--resource .banner__inner { background }` | As above. |
+| `.banner__content--team .banner__inner { background }` | As above. |
+| `.banner__content--twitch .banner__inner { background }` | As above. |
+| `.banner__content--byoh .banner__inner { text-shadow }` | As above. |
+| `.banner__content--deck .banner__inner { text-shadow }` | As above. |
+| `.banner__content--resource .banner__inner { text-shadow }` | As above. |
+| `.banner__content--team .banner__inner { text-shadow }` | As above. |
+| `.banner__content--twitch .banner__inner { text-shadow }` | As above. |
 
 ## 4.3 Image mixins
 
@@ -182,7 +211,7 @@ Exempt from the `is-` prefix (4.1.2): `.header--toggle`, `.active`, which the ow
 
 | Partial | Classes | Appearance |
 |---|---|---|
-| `_typography` | element rules, `.text-upper` | Themed |
+| `_typography` | element rules, `.text-upper`, `.main-container` | Themed |
 | `_buttons` | `.button`, `.button--image`, `.button--full-width`, `.button__nav--primary` | Brand fills |
 | `_header` | `.header`, `.header--alt`, `.header--toggle`, `.header__logo`, `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
@@ -193,7 +222,7 @@ Exempt from the `is-` prefix (4.1.2): `.header--toggle`, `.active`, which the ow
 | `_carousel` | `.owl-stage`, `.is-instant`, `.is-position-0`, `.is-position-1`, `.is-position-2`, `.is-position-3`, `.is-position-4`, `.is-position-5`, `.owl-item`, `.owl-theme`, `.owl-dots`, `.owl-dot`, `.active` | Themed |
 | `_social` | `.social__list`, `.social__link`, `.discord__logo` | None |
 | `_newsletter` | `.newsletter__input`, `.newsletter__honeypot` | Brand fill |
-| `_modal` | `.tingle-modal`, `.tingle-modal--video`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, `.video-modal__container`, `.modal__title` | Brand box |
+| `_modal` | `.tingle-modal`, `.tingle-modal--video`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, `.tingle-enabled`, `.video-modal__container`, `.modal__title` | Brand box |
 | `_not-found` | `.not-found`, `.button` | Themed |
 | `_footer` | `.footer` | Brand bar |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
@@ -209,7 +238,7 @@ Markup hooks with no rule: `.item`, `.owl-carousel`, `.owl-loaded`, `.owl-stage-
 
 Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`navOpen ? 'nav__menu is-open' : 'nav__menu'`). `ContentBanner.tsx` maps each art name to a complete class string (`IMAGE_CLASSES`) and `Carousel.tsx` lists the position classes (`POSITION_CLASSES`); the checker does not resolve an indexed lookup, so a class reached only through one can be reported as unused (4.1.4).
 
-The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content` and `.tingle-modal__close` at runtime, so no markup file carries them; each is reported as unused (4.1.4) and stays.
+The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content` and `.tingle-modal__close` at runtime, and `.tingle-enabled` on `<body>` while a modal is open, so no markup file carries them; each is reported as unused (4.1.4) and stays.
 
 `.marg-bottom-0` and `.pad-bottom-0` are used in markup and defined in `utilities/_helpers.scss`; the checker reports them as having no rule (4.1.4) and they stay.
 
@@ -222,6 +251,7 @@ The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box
 | `markup roots` | `.`, `../index.html` |
 | `theme key files` | `../index.html`, `utils/theme.ts` |
 | `exempt roles` | `dark:fill-strong` |
+| `text-shadow files` | `components/_masteries.scss` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss`, `components/_modal.scss` |
 
 `theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.

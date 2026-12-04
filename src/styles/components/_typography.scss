@@ -2,7 +2,9 @@
 
 // Page-wide defaults the shared base does not set. Heading and paragraph
 // sizes for h1 and h2 come from base/_base.scss.
+// The page: the image shows through the middle of the body gradient.
 html {
+  background-image: url('/img/background.jpg');
   box-sizing: border-box;
 }
 
@@ -12,12 +14,41 @@ html {
   box-sizing: inherit;
 }
 
+// .main-container is transparent here: the shared base fills it with the
+// surface role, which would hide the html image and the body gradient. It
+// overrides the base's rule on the same selector by load order (base loads
+// first).
+.main-container {
+  background-color: transparent;
+}
+
+body,
+input,
+select,
+textarea {
+  color: theme(text);
+}
+
 body {
+  background-image: linear-gradient(to right, $page-edge, $page-center, $page-edge);
   font-size: 15px;
   line-height: 1.5;
 
   @include breakpoint($small-screen) {
     font-size: 16px;
+  }
+}
+
+// Links: an underline-style border; the hover darkens both. The hover rule
+// overrides the shared base's underline on the same selector by load order
+// (base loads first).
+a {
+  border-bottom: 1px solid color(neutral, pale);
+
+  &:hover {
+    border-color: color(neutral, pale-dark);
+    color: color(neutral, pale-dark);
+    text-decoration: none;
   }
 }
 
