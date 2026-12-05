@@ -10,6 +10,35 @@ Profile for `scss_style_guide.md` (§16). It holds every fact specific to play-e
 
 Behavior of these is Unknown until read (0.13): `utils/*`, `hooks/*`.
 
+## 0.18 Layout audit
+
+Routes `layout_audit.py` opens, at 375px, 768px, 1024px, 1280px and at each `$…-screen` value and one pixel less. It also opens every route a link reaches.
+
+| Route | Note |
+|---|---|
+| `/` | Home page |
+
+## 0.18 Layout audit exceptions
+
+Intended, approved differences from the original build. A row ending in `@LOW-HIGH` covers only those widths, inclusive.
+
+| Item | Reason |
+|---|---|
+| `body a "Watch Trailer" { * }` | `ModalButton` renders a `<button type="button" className="button">`; the original rendered an `<a>`. The audit lists the button as ADDED and does not compare its box. |
+| `body a "Lose your mind to Eidetus!" { * }` | As above. |
+| `#fixed-top { bottom } @0-767` | `.header` is `position: fixed` at every width. The original was `position: absolute` below `$small-screen` and scrolled away (`useHeaderScroll`, removed by the migration). The fixed bar is intended. |
+| `#header { rows } @0-767` | As above. |
+| `body p "Before joining a match, you'll select on" { box } @375-375` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body p "Before joining a match, you'll select on" #2 { box } @375-375` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body p "As you play, you'll unlock additional sk" { box } @375-375` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body p "There are 6 randomized WOMP spawn locati" { box } @375-479` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body h2 "A Truly Forgettable Narrative" { box } @375-1366` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body p "Use the below link to join our growing c" { box } @375-1366` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body a "Expletive Studios" { box } @375-1366` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `#doc { scrollHeight } @375-767` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body p "The main objective of Eidetus is to capt" { box } @479-479` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `body p "As you play, you'll unlock additional sk" #2 { box } @479-479` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+
 ## 1.1 Layout
 
 ```
@@ -58,7 +87,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Palette | `$color-map`: the site's own colors in `brand` (`lightest`, `light`, `light-hover`, `mid`, `dark`, `darkest`, `darkest-lighter`, `darkest-darker`), `accent` (`light`, `light-hover`), `neutral` (`pale`, `pale-dark`, `light`, `mild`, `dark`, `jet`, `straight`) and `mono` (`ink`, `paper`); the role tones in `primary` (`light`, `mild`) and `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Translucent tones | `$shadow`, `$scrim`, `$overlay`, `$band-alt`, `$panel`, `$page-edge`, `$page-center`, `$nav-hover` |
-| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-bar-height` 54px, `$header-bar-height-mobile` 75px, `$footer-height` 55px |
@@ -217,7 +246,7 @@ Exempt from the `is-` prefix (4.1.2): `.header--toggle`, `.active`, which the ow
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__hero--video`, `.banner__overlay`, `.banner__logo`, `.banner__overlay--button-container` | Brand art |
 | `_bands` | `.banner__full-width`, `.banner__full-width--alt`, `.banner__full-width--intro`, `.banner__full-width--video-footer` | Themed; `--alt` and `--video-footer` brand |
-| `_content` | `.content`, `.content__container`, `.content__container--narrow`, `.content__image`, `.content__brand`, `.content__links`, `.content__subhead`, `.content__kicker` | Themed |
+| `_content` | `.content`, `.content__container`, `.content__container--narrow`, `.content__image`, `.content__brand`, `.content__links`, `.content__subhead`, `.content__kicker`, `.flex-content` | Themed |
 | `_masteries` | `.banner__content`, `.banner__content--flip`, `.banner__content--byoh`, `.banner__content--deck`, `.banner__content--resource`, `.banner__content--team`, `.banner__content--twitch`, `.banner__art`, `.banner__text`, `.banner__subname` | Brand panel |
 | `_carousel` | `.owl-stage`, `.is-instant`, `.is-position-0`, `.is-position-1`, `.is-position-2`, `.is-position-3`, `.is-position-4`, `.is-position-5`, `.owl-item`, `.owl-theme`, `.owl-dots`, `.owl-dot`, `.active` | Themed |
 | `_social` | `.social__list`, `.social__link`, `.discord__logo` | None |

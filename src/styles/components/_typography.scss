@@ -1,7 +1,8 @@
 @use '../utilities' as *;
 
-// Page-wide defaults the shared base does not set. Heading and paragraph
-// sizes for h1 and h2 come from base/_base.scss.
+// Page-wide defaults the shared base does not set. The h1 size comes from
+// base/_base.scss. Headings and paragraphs step at $type-screen (480px), the
+// original's lower breakpoint, not at $small-screen.
 // The page: the image shows through the middle of the body gradient.
 html {
   background-image: url('/img/background.jpg');
@@ -27,12 +28,18 @@ input,
 select,
 textarea {
   color: theme(text);
+  font-weight: 300;
+  letter-spacing: 0.025em;
+  line-height: 20px;
+
+  @include breakpoint($small-screen) {
+    line-height: 24px;
+  }
 }
 
 body {
   background-image: linear-gradient(to right, $page-edge, $page-center, $page-edge);
   font-size: 15px;
-  line-height: 1.5;
 
   @include breakpoint($small-screen) {
     font-size: 16px;
@@ -41,9 +48,11 @@ body {
 
 // Links: an underline-style border; the hover darkens both. The hover rule
 // overrides the shared base's underline on the same selector by load order
-// (base loads first).
+// (base loads first). Links take the weight of the text around them: the shared
+// base makes links bold and the original did not.
 a {
   border-bottom: 1px solid color(neutral, pale);
+  font-weight: inherit;
 
   &:hover {
     border-color: color(neutral, pale-dark);
@@ -58,12 +67,37 @@ ul {
   padding: 0;
 }
 
+h2 {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  line-height: 22px;
+  margin-bottom: $space-lg;
+
+  @include breakpoint($type-screen) {
+    font-size: 33px;
+    line-height: 33px;
+  }
+}
+
 h3 {
   font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  line-height: 16px;
   margin: 0 0 $space-sm;
 
-  @include breakpoint($small-screen) {
+  @include breakpoint($type-screen) {
     font-size: 22px;
+    line-height: 22px;
+  }
+}
+
+p {
+  text-align: justify;
+
+  @include breakpoint($type-screen) {
+    text-align: left;
   }
 }
 
@@ -79,4 +113,11 @@ small {
 
 .text-upper {
   text-transform: uppercase;
+}
+
+// The original set strong and b to 600. Without it they take the browser default,
+// bolder than the parent's 300, which is 400.
+strong,
+b {
+  font-weight: 600;
 }

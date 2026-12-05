@@ -13,9 +13,10 @@
   background-color: $panel;
   color: color(gray, light);
   height: auto;
-  margin: 0 0 $space-md;
+  // The original spaced the banner panels by 20px, which is not on the $space scale.
+  margin: 0 0 20px;
   overflow: hidden;
-  padding: 200px $space-md 0;
+  padding: 200px 20px 0;
 
   &:not(.banner__content--flip) .banner__art {
     @include breakpoint($small-screen) {
@@ -34,7 +35,7 @@
 
   &:not(.banner__content--flip) .banner__text {
     @include breakpoint($small-screen) {
-      right: $space-md;
+      right: 20px;
       text-align: right;
     }
 
@@ -49,7 +50,7 @@
 
   &.banner__content--flip .banner__text {
     @include breakpoint($small-screen) {
-      left: $space-md;
+      left: 20px;
     }
 
     @include breakpoint($medium-screen) {
@@ -64,7 +65,7 @@
   @include breakpoint($small-screen) {
     background-color: transparent;
     height: $banner-art-height;
-    padding: 0 $space-md;
+    padding: 0 20px;
   }
 }
 
@@ -115,7 +116,7 @@
     top: 0;
     background: linear-gradient(to right, transparent, $scrim, transparent);
     height: 100%;
-    padding: $space-md 0 0;
+    padding: 20px 0 0;
     text-shadow: 1px 1px color(mono, ink);
     width: $banner-text-width;
     z-index: $z-banner-text;
@@ -128,4 +129,12 @@
 
 .banner__subname {
   opacity: 0.5;
+}
+
+// The global p rule sets text-align, so a paragraph in a right-aligned banner text
+// is set here too.
+.banner__content:not(.banner__content--flip) .banner__text p {
+  @include breakpoint($small-screen) {
+    text-align: right;
+  }
 }

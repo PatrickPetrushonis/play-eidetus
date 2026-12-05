@@ -58,3 +58,24 @@
   margin: 0;
   text-transform: uppercase;
 }
+
+// A grid row has the 20px margin below the original rows had.
+.flex-content {
+  margin: 0 0 20px;
+}
+
+// Grid items have no margin below and no padding; this overrides what the shared
+// base sets on every column class.
+@for $i from 1 through $grid-columns {
+  .flex__small--#{$i},
+  .flex__large--#{$i},
+  .flex__wide--#{$i} {
+    margin-bottom: 0;
+    padding: 0;
+
+    // The original columns were inset 10px each side from $small-screen; $space-sm is 11px.
+    @include breakpoint($small-screen) {
+      padding: 0 10px;
+    }
+  }
+}

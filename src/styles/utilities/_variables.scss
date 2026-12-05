@@ -67,12 +67,21 @@ $page-center: color.change(map.get(map.get($color-map, brand), darkest), $alpha:
 $nav-hover: color.change(map.get(map.get($color-map, neutral), straight), $alpha: 0.5);
 
 // Media query lower bounds (mobile first)
+$type-screen: 480px;
 $small-screen: 768px;
 $medium-screen: 1024px;
 $large-screen: 1366px;
 
-// Font
-$font-family: 'Oxygen', sans-serif;
+// Font: the original's system stack. No font file is loaded.
+$font-family: (
+  'Segoe UI',
+  Frutiger,
+  'Frutiger Linotype',
+  'Dejavu Sans',
+  'Helvetica Neue',
+  Arial,
+  sans-serif
+);
 
 // Spacing scale
 $space-xs: 5.5px;

@@ -214,7 +214,7 @@ const Home = () => (
           <strong>A Truly Forgettable Narrative</strong>
         </h2>
 
-        <div className="flex-content">
+        <div className="flex-content marg-bottom-0">
           <div className="flex__large--12">
             <p>No one remembers how this all started, and that's the problem.</p>
 
