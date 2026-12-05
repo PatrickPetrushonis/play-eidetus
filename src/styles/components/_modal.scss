@@ -13,7 +13,7 @@
 
 // .tingle-enabled is set on <body> by the tingle package while a modal is
 // open (utils/modal.ts opens it); the page behind the modal is the solid
-// darkest brand fill, over the html image and the body gradient.
+// darkest brand fill, over the html image.
 body.tingle-enabled {
   background: color(brand, darkest) !important;
 }

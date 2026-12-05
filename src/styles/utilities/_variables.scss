@@ -55,15 +55,13 @@ $site-roles-light: ();
 $site-roles-dark: ();
 
 // Translucent tones: the button shadow, the strip behind text on art, the
-// modal backdrop, the alt band, the masteries panel, the page gradient and the
+// modal backdrop, the alt band, the masteries panel and the
 // nav link hover.
 $shadow: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.2);
 $scrim: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.4);
 $overlay: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.8);
 $band-alt: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.5);
 $panel: color.change(map.get(map.get($color-map, brand), mid), $alpha: 0.6);
-$page-edge: color.change(map.get(map.get($color-map, brand), darkest-darker), $alpha: 0.9);
-$page-center: color.change(map.get(map.get($color-map, brand), darkest), $alpha: 0.5);
 $nav-hover: color.change(map.get(map.get($color-map, neutral), straight), $alpha: 0.5);
 
 // Media query lower bounds (mobile first)

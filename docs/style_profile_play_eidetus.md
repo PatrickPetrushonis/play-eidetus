@@ -86,7 +86,7 @@ The checker does not compare this table; 1.4.3 covers it.
 |---|---|
 | Palette | `$color-map`: the site's own colors in `brand` (`lightest`, `light`, `light-hover`, `mid`, `dark`, `darkest`, `darkest-lighter`, `darkest-darker`), `accent` (`light`, `light-hover`), `neutral` (`pale`, `pale-dark`, `light`, `mild`, `dark`, `jet`, `straight`) and `mono` (`ink`, `paper`); the role tones in `primary` (`light`, `mild`) and `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
-| Translucent tones | `$shadow`, `$scrim`, `$overlay`, `$band-alt`, `$panel`, `$page-edge`, `$page-center`, `$nav-hover` |
+| Translucent tones | `$shadow`, `$scrim`, `$overlay`, `$band-alt`, `$panel`, `$nav-hover` |
 | Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
@@ -139,7 +139,7 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 | `focus`, `border-strong`, `fill-strong` | 3 | 6.19, 5.44, 11.89 | 11.89, 7.27, **2.19** |
 | `border`, `border-subtle` | none (structural) | 5.44, 1.64 | 2.19, 1.15 |
 
-The site's colors are its original colors, unchanged (3.6.1); these ratios are measured, not fitted. White (`#ffffff`) on the button red `#c63837` is 5.22:1 and on its hover `#cd4b4a` 4.47:1; on the nav fill `#42688c` 5.85:1 and on its hover `#4a759d` 4.86:1; on the header gradient 18.19:1 at `#0a171e` and 8.33:1 at `#22536c`. Off-white (`#f3f6fa`) on the modal box `#235570` is 7.44:1, on the masteries fill `#314f71` 7.79:1 (the panel is that color at 0.6 over the page) and on the footer ends 11.89:1. Text over band art, over the alt band (`$band-alt`) and over the page gradient is read against translucent fills the checker does not resolve, so that contrast is a visual review. The `.banner` text `#393939` and the newsletter input text `#393939` sit on white or on art, as in the original.
+The site's colors are its original colors, unchanged (3.6.1); these ratios are measured, not fitted. White (`#ffffff`) on the button red `#c63837` is 5.22:1 and on its hover `#cd4b4a` 4.47:1; on the nav fill `#42688c` 5.85:1 and on its hover `#4a759d` 4.86:1; on the header gradient 18.19:1 at `#0a171e` and 8.33:1 at `#22536c`. Off-white (`#f3f6fa`) on the modal box `#235570` is 7.44:1, on the masteries fill `#314f71` 7.79:1 (the panel is that color at 0.6 over the page) and on the footer ends 11.89:1. Text over band art, over the alt band (`$band-alt`) and over the page image is read against translucent fills the checker does not resolve, so that contrast is a visual review. The `.banner` text `#393939` and the newsletter input text `#393939` sit on white or on art, as in the original.
 
 Exempt role: dark `fill-strong` (2.19:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
 
@@ -169,6 +169,7 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | `.banner__content--resource .banner__inner { text-shadow }` | As above. |
 | `.banner__content--team .banner__inner { text-shadow }` | As above. |
 | `.banner__content--twitch .banner__inner { text-shadow }` | As above. |
+| `body { background }` | Removed at the person's request (2026-12-05): the left-to-right body gradient drew a hard line at 100vh through the html background image. |
 
 ## 4.3 Image mixins
 

@@ -3,7 +3,7 @@
 // Page-wide defaults the shared base does not set. The h1 size comes from
 // base/_base.scss. Headings and paragraphs step at $type-screen (480px), the
 // original's lower breakpoint, not at $small-screen.
-// The page: the image shows through the middle of the body gradient.
+// The page: the image shows through the transparent .main-container.
 html {
   background-image: url('/img/background.jpg');
   box-sizing: border-box;
@@ -16,7 +16,7 @@ html {
 }
 
 // .main-container is transparent here: the shared base fills it with the
-// surface role, which would hide the html image and the body gradient. It
+// surface role, which would hide the html image. It
 // overrides the base's rule on the same selector by load order (base loads
 // first).
 .main-container {
@@ -38,7 +38,6 @@ textarea {
 }
 
 body {
-  background-image: linear-gradient(to right, $page-edge, $page-center, $page-edge);
   font-size: 15px;
 
   @include breakpoint($small-screen) {
