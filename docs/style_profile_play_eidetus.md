@@ -88,7 +88,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Translucent tones | `$shadow`, `$scrim`, `$overlay`, `$band-alt`, `$panel`, `$nav-hover` |
 | Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
-| Font | `$font-family` |
+| Font | `$font-family`: `'Segoe UI'`, `Frutiger`, `'Frutiger Linotype'`, `'Dejavu Sans'`, `'Helvetica Neue'`, `Arial`, `sans-serif` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-bar-height` 54px, `$header-bar-height-mobile` 75px, `$footer-height` 55px |
 | Controls | `$control-size` 38px, `$nav-toggle-size` 28px, `$button-height` 44px |
