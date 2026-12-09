@@ -234,8 +234,13 @@ The layout component is `Layout` (`Layout.tsx`). There is no page-section compon
 | `.is-position-5` | `Carousel.tsx` | `.owl-stage` | `_carousel.scss` |
 | `.is-instant` | `Carousel.tsx` | `.owl-stage` | `_carousel.scss` |
 | `.active` | `Carousel.tsx` | `.owl-dot` | `_carousel.scss` |
+| `.tingle-enabled` | tingle package, opened from utils/modal.ts | `<body>` | `_modal.scss` |
+| `.tingle-modal` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.tingle-modal-box` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.tingle-modal-box__content` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.tingle-modal__close` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.header--toggle`, `.active`, which the owl stylesheet also uses on slides.
+Exempt from the `is-` prefix (4.1.2): `.header--toggle`, `.active`, which the owl stylesheet also uses on slides, `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, whose names the tingle package sets.
 
 ## 12.3 Components and hooks
 
@@ -268,9 +273,7 @@ Markup hooks with no rule: `.item`, `.owl-carousel`, `.owl-loaded`, `.owl-stage-
 
 Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`navOpen ? 'nav__menu is-open' : 'nav__menu'`). `ContentBanner.tsx` maps each art name to a complete class string (`IMAGE_CLASSES`) and `Carousel.tsx` lists the position classes (`POSITION_CLASSES`); the checker does not resolve an indexed lookup, so a class reached only through one can be reported as unused (4.1.4).
 
-The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content` and `.tingle-modal__close` at runtime, and `.tingle-enabled` on `<body>` while a modal is open, so no markup file carries them; each is reported as unused (4.1.4) and stays.
-
-`.marg-bottom-0` and `.pad-bottom-0` are used in markup and defined in `utilities/_helpers.scss`; the checker reports them as having no rule (4.1.4) and they stay.
+The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close` at runtime, and `.tingle-enabled` on `<body>` while a modal is open; section 12.2 lists them, so no markup names them.
 
 ## 15.9 Checker settings
 

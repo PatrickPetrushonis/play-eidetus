@@ -1,6 +1,10 @@
 @use '../utilities' as *;
 @use '../utilities/themes' as *;
 
+// Set at runtime by the tingle package, which utils/modal.ts opens:
+// .tingle-enabled on <body>, .tingle-modal, .tingle-modal-box, .tingle-modal-box__content and
+// .tingle-modal__close.
+
 // Overrides for the tingle modal. The tingle package builds its elements at
 // runtime; utils/modal.ts adds .tingle-modal--video for the trailer. The box is
 // a dark brand fill in both themes, so it takes the dark theme's roles.
