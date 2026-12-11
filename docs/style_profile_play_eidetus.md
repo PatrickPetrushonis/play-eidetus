@@ -38,6 +38,19 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 | `#doc { scrollHeight } @375-767` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
 | `body p "The main objective of Eidetus is to capt" { box } @479-479` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
 | `body p "As you play, you'll unlock additional sk" #2 { box } @479-479` | Accepted baseline, cause not isolated: grid text is 1px narrower so two paragraphs wrap one line longer; the band holding the grids is 13-15px taller (95px at 767) and the content below shifts with it. |
+| `bar a "Masteries" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `bar a "How to Play" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `bar a "Story" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `bar a "Join Us" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `bar li "Masteries" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `bar li "How to Play" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `bar li "Story" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `bar li "Join Us" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
+| `body h2 "Remember your power" { box } @768-1366` | The fixed header is 65px (it was 54px from 768px up), so the content below it shifts 10px. |
+| `#fixed-top { bottom } @768-1366` | The pack header is 65px at every width (it was 54px from 768px up). |
+| `#doc { scrollHeight } @768-1366` | Cause not isolated: the page is 4px to 5px shorter with the header 11px taller and the pack footer. |
+| `#doc { bottomSpace } @375-1366` | Cause not isolated. The footer signature is a span and the form controls are not audited elements, so the last measured text is no longer the footer link and the space below it now includes the footer and its reserved padding (reasoned, not measured). Check by eye. |
+| `body a "Expletive Studios" { * } @375-1366` | The footer link is a static config line in the pack footer (owner, 2026-12-10, D10). |
 
 ## 1.1 Layout
 
