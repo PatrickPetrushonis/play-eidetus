@@ -101,7 +101,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Palette | `$color-map`: the site's own colors in `brand` (`lightest`, `light`, `light-hover`, `mid`, `dark`, `darkest`, `darkest-lighter`, `darkest-darker`), `accent` (`light`, `light-hover`), `neutral` (`pale`, `pale-dark`, `light`, `mild`, `dark`, `jet`, `straight`) and `mono` (`ink`, `paper`); the role tones in `primary` (`light`, `mild`) and `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Translucent tones | `$shadow`, `$scrim`, `$overlay`, `$band-alt`, `$panel`, `$nav-hover` |
-| Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
 | Font | `$font-family`: `'Segoe UI'`, `Frutiger`, `'Frutiger Linotype'`, `'Dejavu Sans'`, `'Helvetica Neue'`, `Arial`, `sans-serif` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |

@@ -101,6 +101,8 @@ $return-top-offset: $footer-height + $space-sm;
 // $nav-toggle-size, buttons are $button-height.
 $control-size: 38px;
 $nav-toggle-size: 28px;
+// The width from which the header menu is a row; below it the menu opens from the hamburger.
+$nav-screen: $small-screen;
 $button-height: 44px;
 
 // Content widths and the masteries art panels
