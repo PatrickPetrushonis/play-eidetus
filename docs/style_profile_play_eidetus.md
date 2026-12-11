@@ -56,8 +56,9 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _typography.scss  _buttons.scss
-    ├── _header.scss  _theme-toggle.scss  _footer.scss
+    ├── _typography.scss  _buttons.scss  _buttons-tokens.scss  _button-variants.scss
+    ├── _header.scss  _header-tokens.scss  _nav.scss  _nav-tokens.scss
+    ├── _theme-toggle.scss  _footer.scss  _footer-tokens.scss
     ├── _hero.scss  _bands.scss  _content.scss  _masteries.scss
     └── _carousel.scss  _social.scss  _newsletter.scss  _modal.scss  _not-found.scss
 ```
@@ -90,7 +91,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family`: `'Segoe UI'`, `Frutiger`, `'Frutiger Linotype'`, `'Dejavu Sans'`, `'Helvetica Neue'`, `Arial`, `sans-serif` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 0, `$header-bar-height` 54px, `$header-bar-height-mobile` 75px, `$footer-height` 55px |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
 | Controls | `$control-size` 38px, `$nav-toggle-size` 28px, `$button-height` 44px |
 | Content | `$content-width` 1280px, `$content-width-narrow` 1000px, `$banner-art-width` 1200px, `$banner-art-height` 180px, `$banner-text-width` 350px |
 | Motion | `$transition` (`all 0.3s ease-out`), `$carousel-speed` |
@@ -99,15 +100,15 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-bar-height` equals the bar's content (30px logo + 2 × `$space-sm` padding) + the 1px border = 54px, from `$small-screen` up. `$header-bar-height-mobile` equals the logo + 2 × `$space-md` padding + the border = 75px. The theme toggle (`$control-size`) is centered in the bar: its `top` is 18px below `$small-screen` and 8px from it up (the bar minus the border minus the toggle, halved, rounded up). Its `right` below `$small-screen` is `$space-md` + `$nav-toggle-size` + `$space-sm`; `.header--toggle` makes `.nav__container` leave `$control-size` + `$space-sm` for it from `$small-screen` up; with the toggle off nothing is reserved. A change to the logo height, the bar padding, or the border updates the matching tokens and offsets in the same change.
+`$header-height-mobile` equals the logo button (16px line + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px, at every width; the slim state (past 100px of scroll, `Header.tsx`) drops the margins from `$small-screen` up. The theme toggle (`$control-size`) is 40px with 12px margins below `$small-screen` and 38px with `$space-sm` margins from it up, which gives the same bar. A change to the logo button, the margins or the border updates the matching tokens in the same change.
 
-`$header-height` is 0 because the bar is fixed over the page: `.banner` pads its top by the bar height, and `scroll-margin-top` on `.content__container` keeps the bar clear of an in-page link target.
+`$header-height` is 0 because the bar is fixed over the page: `.banner` pads its top by `$header-height-mobile`, and `scroll-margin-top` on `.content__container` keeps the bar clear of an in-page link target.
 
 The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is the shared shell's fallback before the first measurement. `$carousel-speed` equals `SPEED_MS` in `Carousel.tsx`; the autoplay delay (`AUTOPLAY_MS`) mirrors no CSS value.
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header`, `.footer`, `.banner__overlay`, `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content`, `.tingle-modal-box`, anything inside them, and the brand fills `.button` and `.newsletter__input`. `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content` and `.tingle-modal-box` are dark in both themes: each takes the dark roles with `@include theme-dark`.
+`color()` applies to `.header-container`, `.footer-container`, `.banner__overlay`, `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content`, `.tingle-modal-box`, anything inside them, and the brand fills `.button` and `.newsletter__input`. `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content` and `.tingle-modal-box` are dark in both themes: each takes the dark roles with `@include theme-dark`.
 
 Text shadow: `.banner__text` keeps the `1px 1px` black shadow the original `.banner__inner` had from `$small-screen` up (guide 9.1.4); `components/_masteries.scss` holds it.
 
@@ -127,7 +128,7 @@ Text shadow: `.banner__text` keeps the `1px 1px` black shadow the original `.ban
 
 ## 3.4 Theme mechanics
 
-An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.ts` (and `TOGGLE` in the `index.html` script) is `false`, so the site shows only in `DEFAULT_THEME` (`dark`, the site's original colors) and `Header.tsx` does not render `ThemeToggle.tsx`. With the flag `true` the component flips `data-theme` through `utils/theme.ts`, saves the choice, and follows the operating system until a choice is saved. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`), flag and default.
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.config.ts` (and `TOGGLE` in the `index.html` script) is `false`, so the site shows only in `DEFAULT_THEME` (`dark`, the site's original colors) and `Header.tsx` does not render `ThemeToggle.tsx`. With the flag `true` the component flips `data-theme` through `utils/theme.ts`, saves the choice, and follows the operating system until a choice is saved. `index.html` hard-codes the flag and default that `utils/theme.config.ts` holds, and the `localStorage` key (`theme`) that `utils/theme.ts` holds.
 
 ## 3.5 Contrast
 
@@ -139,7 +140,7 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 | `focus`, `border-strong`, `fill-strong` | 3 | 6.19, 5.44, 11.89 | 11.89, 7.27, **2.19** |
 | `border`, `border-subtle` | none (structural) | 5.44, 1.64 | 2.19, 1.15 |
 
-The site's colors are its original colors, unchanged (3.6.1); these ratios are measured, not fitted. White (`#ffffff`) on the button red `#c63837` is 5.22:1 and on its hover `#cd4b4a` 4.47:1; on the nav fill `#42688c` 5.85:1 and on its hover `#4a759d` 4.86:1; on the header gradient 18.19:1 at `#0a171e` and 8.33:1 at `#22536c`. Off-white (`#f3f6fa`) on the modal box `#235570` is 7.44:1, on the masteries fill `#314f71` 7.79:1 (the panel is that color at 0.6 over the page) and on the footer ends 11.89:1. Text over band art, over the alt band (`$band-alt`) and over the page image is read against translucent fills the checker does not resolve, so that contrast is a visual review. The `.banner` text `#393939` and the newsletter input text `#393939` sit on white or on art, as in the original.
+The site's colors are its original colors, unchanged (3.6.1); these ratios are measured, not fitted. White (`#ffffff`) on the button red `#c63837` is 5.22:1 and on its hover `#cd4b4a` 4.47:1; on the header gradient 18.19:1 at `#0a171e` and 8.33:1 at `#22536c`. Off-white (`#f3f6fa`) on the modal box `#235570` is 7.44:1, on the masteries fill `#314f71` 7.79:1 (the panel is that color at 0.6 over the page) and on the footer ends 11.89:1. Text over band art, over the alt band (`$band-alt`) and over the page image is read against translucent fills the checker does not resolve, so that contrast is a visual review. The `.banner` text `#393939` and the newsletter input text `#393939` sit on white or on art, as in the original.
 
 Exempt role: dark `fill-strong` (2.19:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
 
@@ -205,7 +206,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 38px; `.button` and `.newsletter__input` are 44px; each carousel dot is a 38px hit area. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 30px tall from `$small-screen` up, the bar's content height; below it the links are stacked rows 22px apart.
+The theme toggle is 38px; `.newsletter__input` is 44px; `.button` is 42px (16px line + 2 × `$space-sm` padding + the 2px border) and return-to-top is 44px; each carousel dot is a 38px hit area. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall like `.button`; below `$small-screen` the open menu stacks the entries.
 
 ## 11.7 Status text
 
@@ -213,19 +214,21 @@ None. No component conveys status.
 
 ## 11.8 Expanding regions and tabs
 
-The nav list expands below `$small-screen` from the hamburger checkbox (`.is-open`, set by `Header.tsx`); the checkbox sets `aria-label` and `aria-expanded` from the same state. The carousel is a `region` with `aria-roledescription="carousel"`; its dots are buttons with `aria-label`, and `.active` marks the current dot and slide.
+The nav list expands below `$small-screen` from the hamburger checkbox (`.is-open`, set by `Nav.tsx`); the checkbox sets `aria-label` and `aria-expanded` from the same state. The carousel is a `region` with `aria-roledescription="carousel"`; its dots are buttons with `aria-label`, and `.active` marks the current dot and slide.
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`Layout.tsx`). There is no page-section component: `Home.tsx` renders bands (`.banner__full-width > .content__container`) directly. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height. Class names in `index.html` count as markup uses.
+The layout component is `Layout` (`Layout.tsx`). There is no page-section component: `Home.tsx` and `NotFound.tsx` render `.content`, and `Home.tsx` renders bands (`.banner__full-width > .content__container`) in it. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height. Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
 | Selector | Set by | On | Styled in |
 |---|---|---|---|
 | `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
-| `.is-open` | `Header.tsx` | `.nav__menu` | `_header.scss` |
-| `.header--toggle` | `Header.tsx` | `.header` | `_header.scss` |
+| `.fixed` | markup (hard-coded) | `.header-container` | `_header.scss` |
+| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_nav.scss`, `_theme-toggle.scss` |
+| `.is-open` | `Nav.tsx` | `.nav__menu` | `_nav.scss` |
+| `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.is-position-0` | `Carousel.tsx` | `.owl-stage` | `_carousel.scss` |
 | `.is-position-1` | `Carousel.tsx` | `.owl-stage` | `_carousel.scss` |
 | `.is-position-2` | `Carousel.tsx` | `.owl-stage` | `_carousel.scss` |
@@ -240,15 +243,17 @@ The layout component is `Layout` (`Layout.tsx`). There is no page-section compon
 | `.tingle-modal-box__content` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 | `.tingle-modal__close` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.header--toggle`, `.active`, which the owl stylesheet also uses on slides, `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, whose names the tingle package sets.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.active`, which the owl stylesheet also uses on slides, `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, whose names the tingle package sets.
 
 ## 12.3 Components and hooks
 
 | Partial | Classes | Appearance |
 |---|---|---|
 | `_typography` | element rules, `.text-upper`, `.main-container` | Themed |
-| `_buttons` | `.button`, `.button--image`, `.button--full-width`, `.button__nav--primary` | Brand fills |
-| `_header` | `.header`, `.header--alt`, `.header--toggle`, `.header__logo`, `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link` | Brand bar |
+| `_buttons` | `.button`, `.button__return-top` | Brand fills |
+| `_button-variants` | `.button`, `.button--control`, `.button--image`, `.button--full-width` | Brand fills |
+| `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__hero--video`, `.banner__overlay`, `.banner__logo`, `.banner__overlay--button-container` | Brand art |
 | `_bands` | `.banner__full-width`, `.banner__full-width--alt`, `.banner__full-width--intro`, `.banner__full-width--video-footer` | Themed; `--alt` and `--video-footer` brand |
@@ -259,19 +264,19 @@ Exempt from the `is-` prefix (4.1.2): `.header--toggle`, `.active`, which the ow
 | `_newsletter` | `.newsletter__input`, `.newsletter__honeypot` | Brand fill |
 | `_modal` | `.tingle-modal`, `.tingle-modal--video`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, `.tingle-enabled`, `.video-modal__container`, `.modal__title` | Brand box |
 | `_not-found` | `.not-found`, `.button` | Themed |
-| `_footer` | `.footer` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: `.item`, `.owl-carousel`, `.owl-loaded`, `.owl-stage-outer`, `.cloned`, `.tingle-modal--default`.
+Markup hooks with no rule: `.item`, `.owl-carousel`, `.owl-loaded`, `.owl-stage-outer`, `.cloned`, `.tingle-modal--default`, `.nav__toggle-switch`.
 
-`.item` wraps a slide in `CarouselCard.tsx`. The `.owl-*` and `.cloned` hooks give the owl carousel stylesheet its selectors. `utils/modal.ts` sets `.tingle-modal--default` on the newsletter modal.
+`.item` wraps a slide in `CarouselCard.tsx`. The `.owl-*` and `.cloned` hooks give the owl carousel stylesheet its selectors. `utils/modal.ts` sets `.tingle-modal--default` on the newsletter modal. `.nav__toggle-switch` is the hamburger checkbox in `Nav.tsx`; `_nav.scss` styles it by its `input[type='checkbox']` selector.
 
 ## 12.4 Runtime class names
 
-Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`navOpen ? 'nav__menu is-open' : 'nav__menu'`). `ContentBanner.tsx` maps each art name to a complete class string (`IMAGE_CLASSES`) and `Carousel.tsx` lists the position classes (`POSITION_CLASSES`); the checker does not resolve an indexed lookup, so a class reached only through one can be reported as unused (4.1.4).
+Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`open ? 'nav__menu is-open' : 'nav__menu'`). `ContentBanner.tsx` maps each art name to a complete class string (`IMAGE_CLASSES`) and `Carousel.tsx` lists the position classes (`POSITION_CLASSES`); the checker does not resolve an indexed lookup, so a class reached only through one can be reported as unused (4.1.4).
 
 The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close` at runtime, and `.tingle-enabled` on `<body>` while a modal is open; section 12.2 lists them, so no markup names them.
 
