@@ -48,8 +48,8 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 | `bar li "Join Us" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 64px tall at y 0. |
 | `body h2 "Remember your power" { box } @768-1366` | The fixed header is 65px (it was 54px from 768px up), so the content below it shifts 10px. |
 | `#fixed-top { bottom } @768-1366` | The pack header is 65px at every width (it was 54px from 768px up). |
-| `#doc { scrollHeight } @768-1366` | Cause not isolated: the page is 4px to 5px shorter with the header 11px taller and the pack footer. |
-| `#doc { bottomSpace } @375-1366` | Cause not isolated. The footer signature is a span and the form controls are not audited elements, so the last measured text is no longer the footer link and the space below it now includes the footer and its reserved padding (reasoned, not measured). Check by eye. |
+| `#doc { scrollHeight } @768-1366` | Measured (probe, 2026-12-11), at 1280px: the reserved footer space fell by 34px and the first text starts 17px lower with the fixed header; of the net -5px, a remainder of +12px is not isolated: it is the shift of the accepted baseline rows. Other widths from 768px were not probed. |
+| `#doc { bottomSpace } @375-1366` | Measured (probe, 2026-12-11): the original's last audited text was the footer link; the pack footer has none, its signature being a span, so the last audited text now ends 122px above the end of `.content` and the footer (55px, 56px from 768px) follows: 177px at 375px, 178px at 1280px. The reserved footer space fell from 86px to 55px at 375px and from 90px to 56px at 1280px. |
 | `body a "Expletive Studios" { * } @375-1366` | The footer link is a static config line in the pack footer (owner, 2026-12-10, D10). |
 
 ## 1.1 Layout
