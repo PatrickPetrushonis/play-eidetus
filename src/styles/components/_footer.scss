@@ -1,19 +1,40 @@
 @use '../utilities' as *;
-@use '../utilities/themes' as *;
+@use 'footer-tokens' as tokens;
 
-// Site footer: a brand bar in both themes, so it takes the dark theme's
-// roles. Layout.tsx measures its height and reserves it below the content.
-.footer {
-  @include theme-dark;
-
+.footer-container {
   position: absolute;
   bottom: 0;
   left: 0;
-  background: linear-gradient(color(brand, darkest-lighter), color(brand, darkest-darker));
-  border-top: 1px solid color(brand, lightest);
-  color: color(gray, light);
-  overflow: hidden;
-  padding: $space-md 0;
-  text-align: center;
+  background-color: tokens.$background-color;
+  background-image: tokens.$background-image;
+  border-top: tokens.$border-top;
+  box-sizing: tokens.$box-sizing;
+  min-height: $footer-height;
   width: 100%;
+
+  :focus-visible { outline-color: color(gray, light); }
+
+  .footer-controls {
+    position: relative;
+    height: auto;
+    margin: 0 auto;
+    max-width: $large-screen;
+    text-align: left;
+
+    @include breakpoint($small-screen) { text-align: center; }
+  }
+
+  .footer-signature {
+    color: tokens.$signature-color;
+    display: inline-block;
+    font-size: 12px;
+    line-height: 16px;
+    margin: $space-sm;
+
+    @include breakpoint($small-screen) {
+      line-height: $footer-height;
+      margin: 0;
+      text-align: center;
+    }
+  }
 }

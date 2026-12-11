@@ -1,0 +1,44 @@
+@use '../utilities' as *;
+
+// Button variants the site adds to the shared .button (_buttons.scss). Each rule follows the shared one
+// on the same selector or a lighter one by load order (buttons loads first).
+
+// The site's link hover (_typography.scss) recolors an anchor; a button keeps its color.
+.button:hover {
+  color: color(gray, light);
+}
+
+// A <button> or <input> that carries .button takes the page font and shows the pointer.
+.button--control {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+// The image is the button: no fill, border or shadow, in any state.
+.button--image {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  max-height: 85px;
+  max-width: 200px;
+  padding: 0;
+
+  img {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  &:hover {
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+.button--full-width {
+  width: 100%;
+}

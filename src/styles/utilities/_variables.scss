@@ -87,16 +87,15 @@ $space-sm: 11px;
 $space-md: 22px;
 $space-lg: 44px;
 
-// Fixed-bar geometry. The header bar is fixed and sits over the page, so the
-// shared page shell reserves no top padding ($header-height is 0). The bar is
-// 54px tall from $small-screen up (30px logo + 2 × $space-sm padding + the 1px
-// border) and 75px below it (30px logo + 2 × $space-md padding + the border).
-// The footer reserves its measured height (Layout.tsx); $footer-height is the
-// shared shell's fallback.
+// Fixed-bar geometry. The header is 65px tall: the logo button (16px line
+// + 2 x 11px padding + 2 x 2px border = 42px) + 2 x 11px margins + the 1px
+// border. The header is fixed, so $header-height is 0: the shared page shell
+// reserves no top padding. The footer reserves its measured height
+// (Layout.tsx); $footer-height is the shared shell's fallback.
 $header-height: 0;
-$header-bar-height: 54px;
-$header-bar-height-mobile: 75px;
+$header-height-mobile: 65px;
 $footer-height: 55px;
+$return-top-offset: $footer-height + $space-sm;
 
 // Controls: the theme toggle is $control-size, the hamburger is
 // $nav-toggle-size, buttons are $button-height.

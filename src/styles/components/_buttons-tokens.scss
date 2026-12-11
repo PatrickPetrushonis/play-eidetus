@@ -1,0 +1,15 @@
+@use '../utilities' as *;
+
+// Button values. A value left null leaves its declaration out of the
+// compiled CSS.
+$background-color: color(accent, light);
+$border: 2px solid color(accent, light);
+$border-radius: null;
+$box-shadow: 1px 2px 4px 1px $shadow;
+$text-shadow: null;
+$hover-background-color: color(accent, light-hover);
+$hover-border: 2px solid color(accent, light-hover);
+$hover-box-shadow: none;
+$hover-text-shadow: null;
+$return-top-background-color: color(brand, light);
+$return-top-color: color(mono, paper);

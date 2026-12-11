@@ -1,16 +1,12 @@
 @use '../utilities' as *;
 
-// Sits in .header, inside the bar's right padding: left of the hamburger
-// below $small-screen (the bar's padding + the hamburger + $space-sm) and at
-// the padding edge from it up, where .header--toggle makes .nav__container
-// leave room for it.
-// Vertically centered in the bar: 18px is (75px bar - 1px border - 38px) / 2
-// and 8px is (54px bar - 1px border - 38px) / 2, rounded up. [data-theme] on <html> (index.html,
-// ThemeToggle.tsx) selects which icon shows.
+// Sits in .header-controls after the logo and floats right. 40px tall with
+// 12px margins gives the 65px mobile bar (64px plus the 1px border); 38px
+// with $space-sm margins matches .button above $small-screen.
+// Script-toggled: .header-container--slim (Header.tsx) removes the
+// vertical margins above $small-screen; [data-theme] on <html>
+// (index.html, ThemeToggle.tsx) selects which icon shows.
 .theme-toggle {
-  position: absolute;
-  top: 18px;
-  right: $space-md + $nav-toggle-size + $space-sm;
   align-items: center;
   background: transparent;
   border: none;
@@ -18,17 +14,27 @@
   color: color(gray, light);
   cursor: pointer;
   display: flex;
-  height: $control-size;
+  float: right;
+  height: 40px;
   justify-content: center;
+  margin: 12px $space-md 12px 0;
   padding: 0;
   transition: $transition;
-  width: $control-size;
+  width: 40px;
 
   &:hover { background-color: color(brand, light); }
 
   @include breakpoint($small-screen) {
-    top: 8px;
-    right: $space-md;
+    height: 38px;
+    margin: $space-sm $space-md $space-sm 0;
+    width: 38px;
+  }
+}
+
+.header-container--slim .theme-toggle {
+  @include breakpoint($small-screen) {
+    margin-bottom: 0;
+    margin-top: 0;
   }
 }
 

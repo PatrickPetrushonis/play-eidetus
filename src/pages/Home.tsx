@@ -6,7 +6,7 @@ import { ModalButton, ModalContent } from '../components/Modal';
 import SocialLinks from '../components/SocialLinks';
 
 const Home = () => (
-  <>
+  <div className="content">
     <div className="banner">
       <div className="banner__hero--image"></div>
 
@@ -299,7 +299,7 @@ const Home = () => (
                   defaultValue="Sign-up"
                   name="subscribe"
                   id="mc-embedded-subscribe"
-                  className="button button--full-width"
+                  className="button button--control button--full-width"
                 />
               </div>
             </form>
@@ -321,7 +321,7 @@ const Home = () => (
         <SocialLinks />
       </div>
     </div>
-  </>
+  </div>
 );
 
 export default Home;

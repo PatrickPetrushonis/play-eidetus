@@ -1,32 +1,28 @@
 import { useEffect, useState } from 'react';
-import { applyTheme, currentTheme, readStoredTheme, storeTheme, type Theme } from '../utils/theme';
+
+import { applyTheme, currentTheme, readStoredTheme, storeTheme } from '../utils/theme';
+import type { Theme } from '../utils/theme';
 
 // Switches between light and dark. The inline script in index.html sets
 // data-theme before first paint; this component flips it and remembers the
 // choice. With no saved choice it follows the operating system live.
-const ThemeToggle = () => {
+export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(currentTheme);
 
   useEffect(() => {
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-
     const follow = (event: MediaQueryListEvent) => {
       if (readStoredTheme() !== null) return;
-
       const next: Theme = event.matches ? 'dark' : 'light';
-
       applyTheme(next);
       setTheme(next);
     };
-
     prefersDark.addEventListener('change', follow);
-
     return () => prefersDark.removeEventListener('change', follow);
   }, []);
 
   const handleClick = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
-
     applyTheme(next);
     storeTheme(next);
     setTheme(next);
@@ -36,6 +32,7 @@ const ThemeToggle = () => {
     <button
       type="button"
       className="theme-toggle"
+      id="theme-toggle"
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={handleClick}
     >
@@ -58,6 +55,4 @@ const ThemeToggle = () => {
       </svg>
     </button>
   );
-};
-
-export default ThemeToggle;
+}

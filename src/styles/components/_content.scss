@@ -8,19 +8,15 @@
 }
 
 // scroll-margin-top keeps the fixed header clear of an in-page link target
-// (scrollToAnchor in utils/scroll.ts).
+// (the menu in Nav.tsx scrolls to it).
 .content__container {
   margin: 0 auto;
   max-width: $content-width;
   padding: $space-lg $space-md;
-  scroll-margin-top: $header-bar-height-mobile;
+  scroll-margin-top: $header-height-mobile;
 
   &.content__container--narrow {
     max-width: $content-width-narrow;
-  }
-
-  @include breakpoint($small-screen) {
-    scroll-margin-top: $header-bar-height;
   }
 }
 
