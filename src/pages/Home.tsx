@@ -1,9 +1,9 @@
-import Carousel from '../components/Carousel'
-import CarouselCard from '../components/CarouselCard'
-import ContentBanner from '../components/ContentBanner'
-import DiscordLink from '../components/DiscordLink'
-import { ModalButton, ModalContent } from '../components/Modal'
-import SocialLinks from '../components/SocialLinks'
+import Carousel from '../components/Carousel';
+import CarouselCard from '../components/CarouselCard';
+import ContentBanner from '../components/ContentBanner';
+import DiscordLink from '../components/DiscordLink';
+import { ModalButton, ModalContent } from '../components/Modal';
+import SocialLinks from '../components/SocialLinks';
 
 const Home = () => (
   <>
@@ -48,9 +48,9 @@ const Home = () => (
           </div>
           <div className="flex__large--9">
             <p className="center">
-              Eidetus is a third-person shooter meets collectible card game set in a dystopian sci-fi landscape. Play
-              as a Psypher channeling memories through psychic power while drawing from the deck of abilities you’ve
-              assembled to defeat your opponents.
+              Eidetus is a third-person shooter meets collectible card game set in a dystopian
+              sci-fi landscape. Play as a Psypher channeling memories through psychic power while
+              drawing from the deck of abilities you’ve assembled to defeat your opponents.
             </p>
 
             <div className="center">
@@ -129,16 +129,17 @@ const Home = () => (
                 <h3>Equip Skills</h3>
 
                 <p>
-                  Before joining a match, you'll select one of your reveries (decks). Choose wisely, since the reverie
-                  you pick will determine which skills are available to you for the entire match (no take-backsies).
-                  Upon entering the game, you will randomly be given four skills from your reverie which you may then
-                  reshuffle for a potentially better starting set.
+                  Before joining a match, you'll select one of your reveries (decks). Choose wisely,
+                  since the reverie you pick will determine which skills are available to you for
+                  the entire match (no take-backsies). Upon entering the game, you will randomly be
+                  given four skills from your reverie which you may then reshuffle for a potentially
+                  better starting set.
                 </p>
 
                 <p>
-                  As you play, you'll unlock additional skills (upgrade!). These can be used to overwrite a currently
-                  equipped skill so you can adapt your play style to synergize with your allies or better combat the
-                  opposing team.
+                  As you play, you'll unlock additional skills (upgrade!). These can be used to
+                  overwrite a currently equipped skill so you can adapt your play style to synergize
+                  with your allies or better combat the opposing team.
                 </p>
               </div>
 
@@ -156,17 +157,18 @@ const Home = () => (
                 <h3>Harvest Resources</h3>
 
                 <p>
-                  Find and collect the strange crystals strewn about the world, increasing your maximum power as a
-                  Psypher. As you kick your enemies' butts with mind-lasers and vaporize them with psychic blasts, you
-                  can collect their residual energies for your own nefarious purposes.
+                  Find and collect the strange crystals strewn about the world, increasing your
+                  maximum power as a Psypher. As you kick your enemies' butts with mind-lasers and
+                  vaporize them with psychic blasts, you can collect their residual energies for
+                  your own nefarious purposes.
                 </p>
 
                 <p>
-                  Health shrines can be found far from the action (you gotta work for ‘em) and only give their
-                  blessing after performing the intricate ritual of… standing next to them for 10 seconds. But beware,
-                  these relics draw the attention of the local creatures and more simple-minded denizens. These
-                  heathens must be removed from the area before you can claim the shrine's valuable restorative
-                  effects.
+                  Health shrines can be found far from the action (you gotta work for ‘em) and only
+                  give their blessing after performing the intricate ritual of… standing next to
+                  them for 10 seconds. But beware, these relics draw the attention of the local
+                  creatures and more simple-minded denizens. These heathens must be removed from the
+                  area before you can claim the shrine's valuable restorative effects.
                 </p>
               </div>
 
@@ -184,16 +186,17 @@ const Home = () => (
                 <h3>Claim Victory</h3>
 
                 <p>
-                  The main objective of Eidetus is to capture the massive sources of energy called WOMPs (named by the
-                  locals for the, er, pleasant sound they make upon contact with the ground) before the opposing
-                  Psypher team does. Every captured WOMP leading up to the final one improves your chance to win the
-                  battle with huge gains in mana and lower capture time.
+                  The main objective of Eidetus is to capture the massive sources of energy called
+                  WOMPs (named by the locals for the, er, pleasant sound they make upon contact with
+                  the ground) before the opposing Psypher team does. Every captured WOMP leading up
+                  to the final one improves your chance to win the battle with huge gains in mana
+                  and lower capture time.
                 </p>
 
                 <p>
-                  There are 6 randomized WOMP spawn locations around the battlefield, with the last WOMP landing
-                  dead-center in the middle of it all for the no-holds-barred finale, where the winning team takes
-                  all!
+                  There are 6 randomized WOMP spawn locations around the battlefield, with the last
+                  WOMP landing dead-center in the middle of it all for the no-holds-barred finale,
+                  where the winning team takes all!
                 </p>
               </div>
 
@@ -219,23 +222,24 @@ const Home = () => (
             <p>No one remembers how this all started, and that's the problem.</p>
 
             <p>
-              The mind-altering virus known as "Eidetus" stripped the memories of all who were left on the surface
-              while the elites escaped aboveground to their floating fortress. Thus, crazy powerful (but also crazy
-              absent-minded) Psyphers roam the surface.
+              The mind-altering virus known as "Eidetus" stripped the memories of all who were left
+              on the surface while the elites escaped aboveground to their floating fortress. Thus,
+              crazy powerful (but also crazy absent-minded) Psyphers roam the surface.
             </p>
           </div>
 
           <div className="flex__large--12">
             <p>
-              They can't retain memories, but they can whoop some butt. They have no idea where their keys are, but
-              best believe they will blow you up with a fireball.
+              They can't retain memories, but they can whoop some butt. They have no idea where
+              their keys are, but best believe they will blow you up with a fireball.
             </p>
           </div>
 
           <div className="flex__large--12">
             <p>
-              To stay alive and find the truth (but probably not those keys), you'll need to defeat the other Psyphers
-              encroaching on your territory by channeling the memories you do have into psychic power.
+              To stay alive and find the truth (but probably not those keys), you'll need to defeat
+              the other Psyphers encroaching on your territory by channeling the memories you do
+              have into psychic power.
             </p>
 
             <p>You're on the hunt for your own memories, and no one better get in your way.</p>
@@ -283,7 +287,12 @@ const Home = () => (
                   required
                 />
                 <div className="newsletter__honeypot" aria-hidden="true">
-                  <input type="text" name="b_2e07229fedd317f43de1a7336_9132aaa9b3" tabIndex={-1} defaultValue="" />
+                  <input
+                    type="text"
+                    name="b_2e07229fedd317f43de1a7336_9132aaa9b3"
+                    tabIndex={-1}
+                    defaultValue=""
+                  />
                 </div>
                 <input
                   type="submit"
@@ -298,21 +307,21 @@ const Home = () => (
         </ModalContent>
 
         <p className="center">
-          Use the below link to join our growing community on Discord. We'll also be occasionally pulling from the
-          audience for exclusive playtests.
+          Use the below link to join our growing community on Discord. We'll also be occasionally
+          pulling from the audience for exclusive playtests.
         </p>
 
         <DiscordLink />
 
         <p className="center">
-          Don't forget to follow <strong>@Eidetus</strong> on all social media for the latest updates on our upcoming
-          game.
+          Don't forget to follow <strong>@Eidetus</strong> on all social media for the latest
+          updates on our upcoming game.
         </p>
 
         <SocialLinks />
       </div>
     </div>
   </>
-)
+);
 
-export default Home
+export default Home;

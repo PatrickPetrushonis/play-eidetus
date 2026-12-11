@@ -6,6 +6,6 @@ const NotFound = () => (
       Take me home
     </a>
   </div>
-)
+);
 
-export default NotFound
+export default NotFound;

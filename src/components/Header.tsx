@@ -1,33 +1,37 @@
-import { useCallback, useEffect, useState, type MouseEvent } from 'react'
-import { scrollToAnchor } from '../utils/scroll'
-import { THEME_TOGGLE } from '../utils/theme'
-import ThemeToggle from './ThemeToggle'
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
+import { scrollToAnchor } from '../utils/scroll';
+import { THEME_TOGGLE } from '../utils/theme';
+import ThemeToggle from './ThemeToggle';
 
 type HeaderProps = {
-  path?: string
-  className?: string
-}
+  path?: string;
+  className?: string;
+};
 
 // Fixed brand bar. Below 768px the menu opens from the hamburger checkbox
 // (.is-open) and closes again when the page scrolls.
 const Header = ({ path = '', className }: HeaderProps) => {
-  const [navOpen, setNavOpen] = useState(false)
-  const closeNav = useCallback(() => setNavOpen(false), [])
+  const [navOpen, setNavOpen] = useState(false);
+  const closeNav = useCallback(() => setNavOpen(false), []);
 
   useEffect(() => {
-    if (!navOpen) return
+    if (!navOpen) return;
 
-    window.addEventListener('scroll', closeNav, { passive: true })
+    window.addEventListener('scroll', closeNav, { passive: true });
 
-    return () => window.removeEventListener('scroll', closeNav)
-  }, [navOpen, closeNav])
+    return () => window.removeEventListener('scroll', closeNav);
+  }, [navOpen, closeNav]);
 
   const handleAnchorClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    scrollToAnchor(e, closeNav)
-  }
+    scrollToAnchor(e, closeNav);
+  };
 
   return (
-    <div className={['header', className, THEME_TOGGLE ? 'header--toggle' : ''].filter(Boolean).join(' ')}>
+    <div
+      className={['header', className, THEME_TOGGLE ? 'header--toggle' : '']
+        .filter(Boolean)
+        .join(' ')}
+    >
       <a className="header__logo" href="/">
         <img src="/img/header-small.png" alt="Eidetus" />
       </a>
@@ -46,7 +50,11 @@ const Header = ({ path = '', className }: HeaderProps) => {
         </div>
         <ul className={navOpen ? 'nav__menu is-open' : 'nav__menu'}>
           <li>
-            <a href={`${path}#join`} className="button button__nav--primary" onClick={handleAnchorClick}>
+            <a
+              href={`${path}#join`}
+              className="button button__nav--primary"
+              onClick={handleAnchorClick}
+            >
               Join Us
             </a>
           </li>
@@ -70,7 +78,7 @@ const Header = ({ path = '', className }: HeaderProps) => {
 
       {THEME_TOGGLE && <ThemeToggle />}
     </div>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

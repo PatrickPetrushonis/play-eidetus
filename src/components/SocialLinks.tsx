@@ -2,9 +2,13 @@ const LINKS = [
   { href: 'https://www.facebook.com/eidetus', icon: 'facebook', label: 'Facebook' },
   { href: 'https://www.instagram.com/eidetus/', icon: 'instagram', label: 'Instagram' },
   { href: 'https://twitter.com/eidetus', icon: 'twitter', label: 'Twitter' },
-  { href: 'https://www.youtube.com/channel/UCfYoz2i0xDxTJ7hoYtRK5Tw', icon: 'youtube', label: 'YouTube' },
+  {
+    href: 'https://www.youtube.com/channel/UCfYoz2i0xDxTJ7hoYtRK5Tw',
+    icon: 'youtube',
+    label: 'YouTube',
+  },
   { href: 'https://www.reddit.com/r/Eidetus/', icon: 'reddit', label: 'Reddit' },
-]
+];
 
 const SocialLinks = () => (
   <div className="content__links">
@@ -18,6 +22,6 @@ const SocialLinks = () => (
       ))}
     </ul>
   </div>
-)
+);
 
-export default SocialLinks
+export default SocialLinks;

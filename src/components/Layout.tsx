@@ -1,16 +1,16 @@
-import type { ReactNode } from 'react'
-import { useElementHeight } from '../hooks/useElementHeight'
-import Footer from './Footer'
-import Header from './Header'
+import type { ReactNode } from 'react';
+import { useElementHeight } from '../hooks/useElementHeight';
+import Footer from './Footer';
+import Header from './Header';
 
 type LayoutProps = {
-  children: ReactNode
-  headerClass?: string
-  homePath?: string
-}
+  children: ReactNode;
+  headerClass?: string;
+  homePath?: string;
+};
 
 const Layout = ({ children, headerClass, homePath = '' }: LayoutProps) => {
-  const [footerRef, footerHeight] = useElementHeight<HTMLDivElement>()
+  const [footerRef, footerHeight] = useElementHeight<HTMLDivElement>();
 
   return (
     <>
@@ -33,7 +33,7 @@ const Layout = ({ children, headerClass, homePath = '' }: LayoutProps) => {
         <style id="footer-padding-style">{`#main-content { padding-bottom: ${footerHeight}px; }`}</style>
       )}
     </>
-  )
-}
+  );
+};
 
-export default Layout
+export default Layout;

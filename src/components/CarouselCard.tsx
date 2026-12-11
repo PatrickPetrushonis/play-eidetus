@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from 'react';
 
-const CarouselCard = ({ children }: { children: ReactNode }) => <div className="item">{children}</div>
+const CarouselCard = ({ children }: { children: ReactNode }) => (
+  <div className="item">{children}</div>
+);
 
-export default CarouselCard
+export default CarouselCard;

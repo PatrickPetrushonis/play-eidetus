@@ -1,7 +1,7 @@
-import { Children, useEffect, useState, type ReactNode } from 'react'
+import { Children, useEffect, useState, type ReactNode } from 'react';
 
-const AUTOPLAY_MS = 10000
-const SPEED_MS = 800
+const AUTOPLAY_MS = 10000;
+const SPEED_MS = 800;
 
 // One class per stage position, so every class name is a complete string. The
 // stylesheet moves the stage by one slide width per position (_carousel.scss);
@@ -13,65 +13,65 @@ const POSITION_CLASSES = [
   'is-position-3',
   'is-position-4',
   'is-position-5',
-]
+];
 
 type CarouselProps = {
-  children: ReactNode
-  label: string
-}
+  children: ReactNode;
+  label: string;
+};
 
 // One slide at a time, looping, autoplaying every 10 seconds and pausing while
 // hovered or focused; autoplay is off when the operating system asks for
 // reduced motion. Uses the owl-carousel class names so the owl stylesheet
 // applies.
 const Carousel = ({ children, label }: CarouselProps) => {
-  const slides = Children.toArray(children)
-  const count = slides.length
-  const [position, setPosition] = useState(0)
-  const [animated, setAnimated] = useState(true)
-  const [paused, setPaused] = useState(false)
+  const slides = Children.toArray(children);
+  const count = slides.length;
+  const [position, setPosition] = useState(0);
+  const [animated, setAnimated] = useState(true);
+  const [paused, setPaused] = useState(false);
 
   // Advance after the autoplay delay; restarts after every slide change.
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (paused || reduced || count < 2) return
+    if (paused || reduced || count < 2) return;
 
     const timer = setTimeout(() => {
-      setAnimated(true)
-      setPosition((current) => current + 1)
-    }, AUTOPLAY_MS)
+      setAnimated(true);
+      setPosition((current) => current + 1);
+    }, AUTOPLAY_MS);
 
-    return () => clearTimeout(timer)
-  }, [paused, position, count])
+    return () => clearTimeout(timer);
+  }, [paused, position, count]);
 
   // Position `count` is the clone of the first slide; once the slide to it has
   // finished, jump back to the real first slide without animating.
   useEffect(() => {
-    if (position !== count) return
+    if (position !== count) return;
 
     const timer = setTimeout(() => {
-      setAnimated(false)
-      setPosition(0)
-    }, SPEED_MS)
+      setAnimated(false);
+      setPosition(0);
+    }, SPEED_MS);
 
-    return () => clearTimeout(timer)
-  }, [position, count])
+    return () => clearTimeout(timer);
+  }, [position, count]);
 
   useEffect(() => {
-    if (animated) return
+    if (animated) return;
 
-    const frame = requestAnimationFrame(() => requestAnimationFrame(() => setAnimated(true)))
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => setAnimated(true)));
 
-    return () => cancelAnimationFrame(frame)
-  }, [animated])
+    return () => cancelAnimationFrame(frame);
+  }, [animated]);
 
   const goTo = (index: number) => {
-    setAnimated(true)
-    setPosition(index)
-  }
+    setAnimated(true);
+    setPosition(index);
+  };
 
-  const positionClass = POSITION_CLASSES[Math.min(position, POSITION_CLASSES.length - 1)]
+  const positionClass = POSITION_CLASSES[Math.min(position, POSITION_CLASSES.length - 1)];
 
   return (
     <div
@@ -85,7 +85,11 @@ const Carousel = ({ children, label }: CarouselProps) => {
       onBlur={() => setPaused(false)}
     >
       <div className="owl-stage-outer">
-        <div className={animated ? `owl-stage ${positionClass}` : `owl-stage ${positionClass} is-instant`}>
+        <div
+          className={
+            animated ? `owl-stage ${positionClass}` : `owl-stage ${positionClass} is-instant`
+          }
+        >
           {slides.map((slide, index) => (
             <div
               className={index === position % count ? 'owl-item active' : 'owl-item'}
@@ -117,7 +121,7 @@ const Carousel = ({ children, label }: CarouselProps) => {
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Carousel
+export default Carousel;

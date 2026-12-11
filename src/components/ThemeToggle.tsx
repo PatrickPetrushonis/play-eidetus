@@ -1,36 +1,36 @@
-import { useEffect, useState } from 'react'
-import { applyTheme, currentTheme, readStoredTheme, storeTheme, type Theme } from '../utils/theme'
+import { useEffect, useState } from 'react';
+import { applyTheme, currentTheme, readStoredTheme, storeTheme, type Theme } from '../utils/theme';
 
 // Switches between light and dark. The inline script in index.html sets
 // data-theme before first paint; this component flips it and remembers the
 // choice. With no saved choice it follows the operating system live.
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState<Theme>(currentTheme)
+  const [theme, setTheme] = useState<Theme>(currentTheme);
 
   useEffect(() => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
 
     const follow = (event: MediaQueryListEvent) => {
-      if (readStoredTheme() !== null) return
+      if (readStoredTheme() !== null) return;
 
-      const next: Theme = event.matches ? 'dark' : 'light'
+      const next: Theme = event.matches ? 'dark' : 'light';
 
-      applyTheme(next)
-      setTheme(next)
-    }
+      applyTheme(next);
+      setTheme(next);
+    };
 
-    prefersDark.addEventListener('change', follow)
+    prefersDark.addEventListener('change', follow);
 
-    return () => prefersDark.removeEventListener('change', follow)
-  }, [])
+    return () => prefersDark.removeEventListener('change', follow);
+  }, []);
 
   const handleClick = () => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
 
-    applyTheme(next)
-    storeTheme(next)
-    setTheme(next)
-  }
+    applyTheme(next);
+    storeTheme(next);
+    setTheme(next);
+  };
 
   return (
     <button
@@ -57,7 +57,7 @@ const ThemeToggle = () => {
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
       </svg>
     </button>
-  )
-}
+  );
+};
 
-export default ThemeToggle
+export default ThemeToggle;

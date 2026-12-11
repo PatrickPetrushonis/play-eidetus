@@ -5,15 +5,15 @@ const IMAGE_CLASSES = {
   resource: 'banner__content--resource',
   team: 'banner__content--team',
   twitch: 'banner__content--twitch',
-} as const
+} as const;
 
 type ContentBannerProps = {
-  name: string
-  description: string
-  image: keyof typeof IMAGE_CLASSES
-  flip?: boolean
-  subname?: string
-}
+  name: string;
+  description: string;
+  image: keyof typeof IMAGE_CLASSES;
+  flip?: boolean;
+  subname?: string;
+};
 
 // Banner with a heading, a description and a background image.
 const ContentBanner = ({ name, description, image, flip, subname }: ContentBannerProps) => (
@@ -33,6 +33,6 @@ const ContentBanner = ({ name, description, image, flip, subname }: ContentBanne
     </div>
     <div className="banner__art"></div>
   </div>
-)
+);
 
-export default ContentBanner
+export default ContentBanner;
