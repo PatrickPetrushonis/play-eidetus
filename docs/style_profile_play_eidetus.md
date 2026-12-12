@@ -266,7 +266,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.act
 | `_buttons` | `.button`, `.button__return-top` | Brand fills |
 | `_button-variants` | `.button`, `.button--control`, `.button--image`, `.button--full-width` | Brand fills |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
-| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`, `.nav__primary` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__hero--video`, `.banner__overlay`, `.banner__logo`, `.banner__overlay--button-container` | Brand art |
 | `_bands` | `.banner__full-width`, `.banner__full-width--alt`, `.banner__full-width--intro`, `.banner__full-width--video-footer` | Themed; `--alt` and `--video-footer` brand |
