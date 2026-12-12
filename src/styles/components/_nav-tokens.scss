@@ -4,12 +4,12 @@
 // compiled CSS.
 $link-hover-background-color: $nav-hover;
 $toggle-color: color(mono, paper);
-$primary-background-color: null;
-$primary-border: null;
+$primary-background-color: color(brand, light);
+$primary-border: 2px solid color(brand, light);
 $primary-color: null;
-$primary-hover-background-color: null;
-$primary-hover-border-color: null;
-$primary-hover-color: null;
+$primary-hover-background-color: color(brand, light-hover);
+$primary-hover-border-color: color(brand, light-hover);
+$primary-hover-color: color(mono, paper);
 $toggle-icon-transition: $transition;
 $menu-letter-spacing: 0.075em;
 $menu-text-transform: uppercase;
