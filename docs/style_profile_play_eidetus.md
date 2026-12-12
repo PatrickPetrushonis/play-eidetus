@@ -277,7 +277,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.act
 | `_newsletter` | `.newsletter__input`, `.newsletter__honeypot` | Brand fill |
 | `_modal` | `.tingle-modal`, `.tingle-modal--video`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, `.tingle-enabled`, `.video-modal__container`, `.modal__title` | Brand box |
 | `_not-found` | `.not-found`, `.button` | Themed |
-| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
 | `_base` | element rules, `.main-container`, `.main-content` | Themed |
 | `_app-root` | `.app-root` | Layout only |
