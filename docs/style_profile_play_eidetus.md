@@ -195,15 +195,13 @@ The owl carousel and tingle stylesheets are imported in `main.tsx` before `main.
 
 ## 7.1 Rows outside the grid
 
-`.social__list` is a flex row with `gap`.
-
 ## 7.2 Mount point
 
 The React mount point is `#root` in `index.html`; it carries the class `.app-root`, which has `height: 100%`. A style for `#root` goes on `.app-root` (5.1.2).
 
 ## 8.1 Coupled sub-blocks
 
-`_social` holds `.discord__logo` (the Discord logo link) beside the social icon row. `_typography` holds `.text-upper` beside the element rules.
+`_social` holds `.discord__logo` (the Discord logo link). `_typography` holds `.text-upper` beside the element rules.
 
 ## 8.2 Hover and transitions
 
@@ -273,7 +271,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.act
 | `_content` | `.content`, `.content__container`, `.content__container--narrow`, `.content__image`, `.content__brand`, `.content__links`, `.content__subhead`, `.content__kicker`, `.flex-content` | Themed |
 | `_masteries` | `.banner__content`, `.banner__content--flip`, `.banner__content--byoh`, `.banner__content--deck`, `.banner__content--resource`, `.banner__content--team`, `.banner__content--twitch`, `.banner__art`, `.banner__text`, `.banner__subname` | Brand panel |
 | `_carousel` | `.owl-stage`, `.is-instant`, `.is-position-0`, `.is-position-1`, `.is-position-2`, `.is-position-3`, `.is-position-4`, `.is-position-5`, `.owl-item`, `.owl-theme`, `.owl-dots`, `.owl-dot`, `.active` | Themed |
-| `_social` | `.social__list`, `.social__link`, `.discord__logo` | None |
+| `_social` | `.discord__logo` | None |
 | `_newsletter` | `.newsletter__input`, `.newsletter__honeypot` | Brand fill |
 | `_modal` | `.tingle-modal`, `.tingle-modal--video`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, `.tingle-enabled`, `.video-modal__container`, `.modal__title` | Brand box |
 | `_not-found` | `.not-found`, `.button` | Themed |

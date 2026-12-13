@@ -3,7 +3,6 @@ import CarouselCard from '../components/CarouselCard';
 import ContentBanner from '../components/ContentBanner';
 import DiscordLink from '../components/DiscordLink';
 import { ModalButton, ModalContent } from '../components/Modal';
-import SocialLinks from '../components/SocialLinks';
 
 const Home = () => (
   <div className="content">
@@ -317,8 +316,6 @@ const Home = () => (
           Don't forget to follow <strong>@Eidetus</strong> on all social media for the latest
           updates on our upcoming game.
         </p>
-
-        <SocialLinks />
       </div>
     </div>
   </div>
