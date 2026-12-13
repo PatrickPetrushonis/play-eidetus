@@ -164,7 +164,7 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | Selector and property | Reason |
 |---|---|
 | `#mce-EMAIL { color }` | The newsletter input is `.newsletter__input`; it keeps `#393939` (`neutral` `jet`). |
-| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__link:hover`, `$nav-hover` (`#c1c0c1` at 0.5); the one `.button` in the nav is not a `.nav__link`. |
+| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.nav__primary):hover`, `$nav-hover` (`#c1c0c1` at 0.5); the primary `.button` in the nav keeps its own hover. |
 | `input[type=button] { * }` | The site's buttons are `.button` (`button`, `input[type=submit]`); `.button` holds the same colors. |
 | `input[type=button]:hover { * }` | As above, for the hover. |
 | `input[type=button].button__nav--primary { * }` | As above; `.button.button__nav--primary` holds the same colors. |
@@ -207,7 +207,7 @@ The React mount point is `#root` in `index.html`; it carries the class `.app-roo
 
 ## 8.2 Hover and transitions
 
-`.nav__link` changes `background-color` on hover. The carousel stage animates `transform` alone, at `$carousel-speed`, so it does not use `$transition` (`_carousel.scss` says so).
+A menu entry changes `background-color` on hover. The carousel stage animates `transform` alone, at `$carousel-speed`, so it does not use `$transition` (`_carousel.scss` says so).
 
 ## 9.1 Heading exceptions
 
@@ -219,7 +219,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 42px; `.newsletter__input` is 44px; `.button` is 42px (16px line + 2 × `$space-sm` padding + the 2px border) and return-to-top is 44px; each carousel dot is a 38px hit area. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall like `.button`; below `$small-screen` the open menu stacks the entries.
+The theme toggle is 42px; `.newsletter__input` is 44px; `.button` is 42px (16px line + 2 × `$space-sm` padding + the 2px border) and return-to-top is 44px; each carousel dot is a 38px hit area. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. A menu entry is a `.button`; below `$small-screen` the open menu stacks the entries.
 
 ## 11.7 Status text
 
@@ -266,7 +266,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.act
 | `_buttons` | `.button`, `.button__return-top` | Brand fills |
 | `_button-variants` | `.button`, `.button--control`, `.button--image`, `.button--full-width` | Brand fills |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
-| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`, `.nav__primary` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__primary` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__hero--video`, `.banner__overlay`, `.banner__logo`, `.banner__overlay--button-container` | Brand art |
 | `_bands` | `.banner__full-width`, `.banner__full-width--alt`, `.banner__full-width--intro`, `.banner__full-width--video-footer` | Themed; `--alt` and `--video-footer` brand |
