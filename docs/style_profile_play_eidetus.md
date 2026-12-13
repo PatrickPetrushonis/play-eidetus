@@ -113,7 +113,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-height-mobile` equals the logo button (16px line + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px, at every width; the slim state (past 100px of scroll, `Header.tsx`) drops the margins from `$small-screen` up. The theme toggle (`$control-size`) is 40px with 12px margins below `$small-screen` and 38px with `$space-sm` margins from it up, which gives the same bar. A change to the logo button, the margins or the border updates the matching tokens in the same change.
+`$header-height-mobile` equals the logo button (16px line + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px, at every width; the slim state (past 100px of scroll, `Header.tsx`) drops the margins from `$small-screen` up. The theme toggle is 42px with `$space-sm` vertical margins at every width, which gives the same bar. A change to the logo button, the margins or the border updates the matching tokens in the same change.
 
 `$header-height` is 0 because the bar is fixed over the page: `.banner` pads its top by `$header-height-mobile`, and `scroll-margin-top` on `.content__container` keeps the bar clear of an in-page link target.
 
@@ -219,7 +219,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 38px; `.newsletter__input` is 44px; `.button` is 42px (16px line + 2 × `$space-sm` padding + the 2px border) and return-to-top is 44px; each carousel dot is a 38px hit area. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall like `.button`; below `$small-screen` the open menu stacks the entries.
+The theme toggle is 42px; `.newsletter__input` is 44px; `.button` is 42px (16px line + 2 × `$space-sm` padding + the 2px border) and return-to-top is 44px; each carousel dot is a 38px hit area. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall like `.button`; below `$small-screen` the open menu stacks the entries.
 
 ## 11.7 Status text
 
