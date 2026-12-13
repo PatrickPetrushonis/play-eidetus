@@ -299,7 +299,7 @@ const Home = () => (
                   defaultValue="Sign-up"
                   name="subscribe"
                   id="mc-embedded-subscribe"
-                  className="button button--control button--full-width"
+                  className="button button--secondary button--control button--full-width"
                 />
               </div>
             </form>

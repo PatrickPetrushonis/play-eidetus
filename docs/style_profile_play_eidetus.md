@@ -164,7 +164,7 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | Selector and property | Reason |
 |---|---|
 | `#mce-EMAIL { color }` | The newsletter input is `.newsletter__input`; it keeps `#393939` (`neutral` `jet`). |
-| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.nav__primary):hover`, `$nav-hover` (`#c1c0c1` at 0.5); the primary `.button` in the nav keeps its own hover. |
+| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.button--primary):hover`, `$nav-hover` (`#c1c0c1` at 0.5); the primary `.button` in the nav keeps its own hover. |
 | `input[type=button] { * }` | The site's buttons are `.button` (`button`, `input[type=submit]`); `.button` holds the same colors. |
 | `input[type=button]:hover { * }` | As above, for the hover. |
 | `input[type=button].button__nav--primary { * }` | As above; `.button.button__nav--primary` holds the same colors. |
@@ -263,10 +263,10 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.act
 | Partial | Classes | Appearance |
 |---|---|---|
 | `_typography` | element rules, `.text-upper`, `.main-container` | Themed |
-| `_buttons` | `.button`, `.button__return-top` | Brand fills |
-| `_button-variants` | `.button`, `.button--control`, `.button--image`, `.button--full-width` | Brand fills |
+| `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
+| `_button-variants` | `.button--control`, `.button--image`, `.button--full-width` | Brand fills |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
-| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__primary` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__hero--video`, `.banner__overlay`, `.banner__logo`, `.banner__overlay--button-container` | Brand art |
 | `_bands` | `.banner__full-width`, `.banner__full-width--alt`, `.banner__full-width--intro`, `.banner__full-width--video-footer` | Themed; `--alt` and `--video-footer` brand |

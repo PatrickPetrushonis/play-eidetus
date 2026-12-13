@@ -8,7 +8,7 @@ type ModalButtonProps = {
 
 // Button that opens the modal whose ModalContent has the same id.
 export const ModalButton = ({ modalId, children }: ModalButtonProps) => (
-  <button type="button" className="button button--control" onClick={() => openModal(modalId)}>
+  <button type="button" className="button button--secondary button--control" onClick={() => openModal(modalId)}>
     {children}
   </button>
 );

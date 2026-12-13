@@ -3,26 +3,11 @@
 // Button variants the site adds to the shared .button (_buttons.scss). Each rule follows the
 // shared one on the same selector or a lighter one by load order (buttons loads first).
 
-// The site's link hover (_typography.scss) recolors an anchor; a button keeps its color.
-.button:hover {
-  color: color(gray, light);
-}
-
 // A <button> or <input> that carries .button takes the page font and shows the pointer.
 .button--control {
   cursor: pointer;
   font-family: inherit;
   font-weight: 700;
-}
-
-// Button shape: 11px by 22px padding, 14px text and 16px from $small-screen.
-.button {
-  font-size: 14px;
-  padding: $space-sm $space-md;
-
-  @include breakpoint($small-screen) {
-    font-size: 16px;
-  }
 }
 
 // The image is the button: no fill, border or shadow, in any state.
