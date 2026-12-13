@@ -113,7 +113,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-height-mobile` equals the logo button (16px line + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px, at every width; the slim state (past 100px of scroll, `Header.tsx`) drops the margins from `$small-screen` up. The theme toggle is 42px with `$space-sm` vertical margins at every width, which gives the same bar. A change to the logo button, the margins or the border updates the matching tokens in the same change.
+`$header-height-mobile` equals the logo button (16px line + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px, at every width; the slim state (past 100px of scroll, `Header.tsx`) cuts the margins to 6px from `$small-screen` up, a 55px bar. The theme toggle is 42px with `$space-sm` vertical margins, cut to 6px from `$small-screen` up, which gives the same bar. A change to the logo button, the margins or the border updates the matching tokens in the same change.
 
 `$header-height` is 0 because the bar is fixed over the page: `.banner` pads its top by `$header-height-mobile`, and `scroll-margin-top` on `.content__container` keeps the bar clear of an in-page link target.
 
