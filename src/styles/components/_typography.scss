@@ -45,16 +45,13 @@ body {
   }
 }
 
-// Links: an underline-style border; the hover darkens both. The hover rule
-// overrides the shared base's underline on the same selector by load order
-// (base loads first). Links take the weight of the text around them: the shared
-// base makes links bold and the original did not.
+// Links: the hover rule overrides the shared base's underline on the same selector by load
+// order (base loads first). Links take the weight of the text around them: the shared base
+// makes links bold and the original did not.
 a {
-  border-bottom: 1px solid color(neutral, pale);
   font-weight: inherit;
 
   &:hover {
-    border-color: color(neutral, pale-dark);
     color: color(neutral, pale-dark);
     text-decoration: none;
   }
