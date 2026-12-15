@@ -159,7 +159,7 @@ Exempt role: dark `fill-strong` (2.19:1 against `surface`), listed in §15.9. No
 
 ## 3.6 Color audit exceptions
 
-Each row is a selector the original wrote that the new stylesheet names differently; the colors are unchanged and sit on the replacement rule.
+Each row is a selector the original wrote that the new stylesheet names differently; the colors are unchanged and sit on the replacement rule. A row that names an owner decision records an approved color change.
 
 | Selector and property | Reason |
 |---|---|
@@ -184,6 +184,21 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | `.banner__content--team .banner__inner { text-shadow }` | As above. |
 | `.banner__content--twitch .banner__inner { text-shadow }` | As above. |
 | `body { background }` | Removed at the person's request (2026-12-05): the left-to-right body gradient drew a hard line at 100vh through the html background image. |
+| `.button { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `.button:hover { color }` | As above, for the hover. |
+| `.button.button__nav--primary { background }` | The primary nav link is `.button--primary`; it holds `#42688c` as `background-color`. |
+| `.button.button__nav--primary { border-color }` | As above, for the border. |
+| `.button.button__nav--primary:hover { background }` | `.button--primary:hover` holds `#4a759d` as `background-color`. |
+| `.button.button__nav--primary:hover { border-color }` | As above, for the border. |
+| `.button.button__nav--primary:hover { color }` | `.button--primary:hover` keeps `#ffffff`. |
+| `.button:hover { border-color }` | `.button:hover` holds `#cd4b4a` in its `border` shorthand. |
+| `.footer { background }` | The footer is `.footer-container`; it holds the same gradient as `background-image`. |
+| `.footer { border-top }` | The footer is `.footer-container`; it holds the same border. |
+| `.header { background }` | The header is `.header-container`; it holds the same gradient as `background-image`. |
+| `.header { border-bottom }` | The header is `.header-container`; it holds the same border. |
+| `.header { color }` | The header is `.header-container`, which declares no color; its links are `.button` (`#f3f6fa`). |
+| `a { border-bottom }` | Anchors carry no `border-bottom` (owner decision). |
+| `a:hover { border-color }` | As above; the hover keeps `#abc0dc` as its `color`. |
 
 ## 4.3 Image mixins
 
