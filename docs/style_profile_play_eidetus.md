@@ -297,8 +297,9 @@ The layout component is `Layout` (`Layout.tsx`). There is no page-section compon
 | `.tingle-modal-box` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 | `.tingle-modal-box__content` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 | `.tingle-modal__close` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.active`, which the owl stylesheet also uses on slides, `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, whose names the tingle package sets.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.active`, which the owl stylesheet also uses on slides, `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal-box__content`, `.tingle-modal__close`, whose names the tingle package sets, `.button--gray`.
 
 ## 12.3 Components and hooks
 
