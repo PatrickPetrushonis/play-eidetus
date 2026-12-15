@@ -199,6 +199,7 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | `.header { color }` | The header is `.header-container`, which declares no color; its links are `.button` (`#f3f6fa`). |
 | `a { border-bottom }` | Anchors carry no `border-bottom` (owner decision). |
 | `a:hover { border-color }` | As above; the hover keeps `#abc0dc` as its `color`. |
+| `.header.header--alt { background }` | The home page header is the pack `.header-container` gradient; the original passed `headerClass="header--alt"` for a flat `#163545` (owner, 2026-12-14). |
 
 ## 4.3 Image mixins
 
