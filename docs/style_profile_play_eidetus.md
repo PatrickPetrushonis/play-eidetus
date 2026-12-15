@@ -200,6 +200,14 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | `a { border-bottom }` | Anchors carry no `border-bottom` (owner decision). |
 | `a:hover { border-color }` | As above; the hover keeps `#a9b2bc`, the remap of `#abc0dc`, as its `color`. |
 | `.header.header--alt { background }` | The home page header is the pack `.header-container` gradient; the original passed `headerClass="header--alt"` for a flat `#163545` (owner, 2026-12-14). |
+| `.owl-carousel .owl-video-wrapper { background }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.owl-theme .owl-nav [class*=owl-] { color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.owl-theme .owl-nav [class*=owl-]:hover { color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-btn { color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-modal-box { background }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-modal-box { background-color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-modal__close:hover { color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-modal__close { color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
 
 ## 3.6 Color remap
 
