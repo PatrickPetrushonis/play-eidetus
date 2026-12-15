@@ -6,7 +6,7 @@
 // theme's roles.
 .banner__full-width {
   position: relative;
-  border-bottom: 1px solid color(brand, lightest);
+  border-bottom: 1px solid color(primary, lightest);
 
   &.banner__full-width--alt {
     @include theme-dark;

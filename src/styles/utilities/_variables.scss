@@ -1,51 +1,37 @@
 @use 'sass:color';
 @use 'sass:map';
 
-// Palette. The site's own colors are `brand`, `accent`, `neutral` and `mono`,
-// each value unchanged, and every rule takes its colors from them. `primary`
-// and `gray` hold the tones that _themes.scss reads for the theme roles
-// (surface, text, link, ...): gray `jet` and brand `darkest` are the same
-// navy, and primary `light` and gray `light` are the same pale. The
-// `-hover`, `-lighter` and `-darker` tones are the lighten() and darken()
-// results the site used, and `pale-dark` is its link hover.
+// Palette. `primary` holds the site's blues and the tones that _themes.scss
+// reads for the theme roles (`light` and `mild`), `secondary` holds its red, and
+// `gray` is the gray palette the sites share. Each color is the site's original
+// except the grays, which are the shared tones; `primary` `darkest` is the
+// shared `gray` `jet` (the original gray `jet` and brand `darkest` were one
+// navy) and `primary` `light` is the shared `gray` `light`. The `-hover`,
+// `-lighter` and `-darker` tones are the lighten() and darken() results the
+// site used.
 $color-map: (
   primary: (
-    light: #f3f6fa,
-    mild: #2a5f8f
-  ),
-  gray: (
-    light: #f3f6fa,
-    mild: #b8c4d0,
-    mid: #566677,
-    dark: #2a3d4d,
-    jet: #163545
-  ),
-  brand: (
     lightest: #9cbad4,
-    light: #42688c,
-    light-hover: #4a759d,
+    light: #f0f2f3,
+    mild: #2a5f8f,
+    fill: #42688c,
+    fill-hover: #4a759d,
     mid: #314f71,
     dark: #235570,
-    darkest: #163545,
+    darkest: #21262b,
     darkest-lighter: #22536c,
     darkest-darker: #0a171e
   ),
-  accent: (
+  secondary: (
     light: #c63837,
     light-hover: #cd4b4a
   ),
-  neutral: (
-    pale: #f3f6fa,
-    pale-dark: #abc0dc,
-    light: #e8eef4,
-    mild: #dad9db,
-    dark: #7c8081,
-    jet: #393939,
-    straight: #c1c0c1
-  ),
-  mono: (
-    ink: #000000,
-    paper: #ffffff
+  gray: (
+    light: #f0f2f3,
+    mild: #a9b2bc,
+    mid: #5a6877,
+    dark: #434c56,
+    jet: #21262b
   )
 );
 
@@ -57,12 +43,12 @@ $site-roles-dark: ();
 // Translucent tones: the button shadow, the strip behind text on art, the
 // modal backdrop, the alt band, the masteries panel and the
 // nav link hover.
-$shadow: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.2);
-$scrim: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.4);
-$overlay: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.8);
-$band-alt: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.5);
-$panel: color.change(map.get(map.get($color-map, brand), mid), $alpha: 0.6);
-$nav-hover: color.change(map.get(map.get($color-map, neutral), straight), $alpha: 0.5);
+$shadow: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.2);
+$scrim: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.4);
+$overlay: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.8);
+$band-alt: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
+$panel: color.change(map.get(map.get($color-map, primary), mid), $alpha: 0.6);
+$nav-hover: color.change(map.get(map.get($color-map, gray), mild), $alpha: 0.5);
 
 // Media query lower bounds (mobile first)
 $type-screen: 480px;

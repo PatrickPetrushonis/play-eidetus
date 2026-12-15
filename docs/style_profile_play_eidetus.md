@@ -98,7 +98,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: the site's own colors in `brand` (`lightest`, `light`, `light-hover`, `mid`, `dark`, `darkest`, `darkest-lighter`, `darkest-darker`), `accent` (`light`, `light-hover`), `neutral` (`pale`, `pale-dark`, `light`, `mild`, `dark`, `jet`, `straight`) and `mono` (`ink`, `paper`); the role tones in `primary` (`light`, `mild`) and `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Palette | `$color-map`: `primary` (`lightest`, `light`, `mild`, `fill`, `fill-hover`, `mid`, `dark`, `darkest`, `darkest-lighter`, `darkest-darker`), `secondary` (`light`, `light-hover`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Translucent tones | `$shadow`, `$scrim`, `$overlay`, `$band-alt`, `$panel`, `$nav-hover` |
 | Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` 820px |
@@ -123,21 +123,21 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 `color()` applies to `.header-container`, `.footer-container`, `.banner__overlay`, `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content`, `.tingle-modal-box`, anything inside them, and the brand fills `.button` and `.newsletter__input`. `.banner__full-width--alt`, `.banner__full-width--video-footer`, `.banner__content` and `.tingle-modal-box` are dark in both themes: each takes the dark roles with `@include theme-dark`.
 
-Text shadow: `.banner__text` keeps the `1px 1px` black shadow the original `.banner__inner` had from `$small-screen` up (guide 9.1.4); `components/_masteries.scss` holds it.
+Text shadow: `.banner__text` keeps the `1px 1px` shadow the original `.banner__inner` had from `$small-screen` up, in `gray` `jet` where the original was black (guide 9.1.4); `components/_masteries.scss` holds it.
 
 ## 3.2 Roles
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background | gray-light `#f3f6fa` | gray-jet `#163545` |
-| `text` | Body text | gray-jet `#163545` | gray-light `#f3f6fa` |
-| `text-muted` | Secondary text | gray-mid `#566677` | gray-mild `#b8c4d0` |
-| `link` | Link text | primary-mild `#2a5f8f` | primary-light `#f3f6fa` |
-| `focus` | Focus outline | primary-mild `#2a5f8f` | primary-light `#f3f6fa` |
-| `border` | Structural lines | gray-mid `#566677` | gray-mid `#566677` |
-| `border-subtle` | Dividers, band borders | gray-mild `#b8c4d0` | gray-dark `#2a3d4d` |
-| `border-strong` | Borders that signal state | gray-mid `#566677` | gray-mild `#b8c4d0` |
-| `fill-strong` | Solid fills | gray-jet `#163545` | gray-mid `#566677` |
+| `surface` | Page background | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
+| `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `link` | Link text | primary-mild `#2a5f8f` | primary-light `#f0f2f3` |
+| `focus` | Focus outline | primary-mild `#2a5f8f` | primary-light `#f0f2f3` |
+| `border` | Structural lines | gray-mid `#5a6877` | gray-mid `#5a6877` |
+| `border-subtle` | Dividers, band borders | gray-mild `#a9b2bc` | gray-dark `#434c56` |
+| `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `fill-strong` | Solid fills | gray-jet `#21262b` | gray-mid `#5a6877` |
 
 ## 3.4 Theme mechanics
 
@@ -149,11 +149,11 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 11.89, 5.44, 6.19 | 11.89, 7.27, 11.89 |
-| `focus`, `border-strong`, `fill-strong` | 3 | 6.19, 5.44, 11.89 | 11.89, 7.27, **2.19** |
-| `border`, `border-subtle` | none (structural) | 5.44, 1.64 | 2.19, 1.15 |
+| `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 5.97 | 13.58, 7.10, 13.58 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 5.97, 5.08, 13.58 | 13.58, 7.10, **2.67** |
+| `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-The site's colors are its original colors, unchanged (3.6.1); these ratios are measured, not fitted. White (`#ffffff`) on the button red `#c63837` is 5.22:1 and on its hover `#cd4b4a` 4.47:1; on the header gradient 18.19:1 at `#0a171e` and 8.33:1 at `#22536c`. Off-white (`#f3f6fa`) on the modal box `#235570` is 7.44:1, on the masteries fill `#314f71` 7.79:1 (the panel is that color at 0.6 over the page) and on the footer ends 11.89:1. Text over band art, over the alt band (`$band-alt`) and over the page image is read against translucent fills the checker does not resolve, so that contrast is a visual review. The `.banner` text `#393939` and the newsletter input text `#393939` sit on white or on art, as in the original.
+The site's colors are its original colors (3.6) except the gray tones, which are the gray palette the sites share (owner, 2026-12-14); these ratios are measured, not fitted. Off-white (`#f0f2f3`) on the button red `#c63837` is 4.65:1 and on its hover `#cd4b4a` 3.98:1; on the header and footer gradients 16.20:1 at `#0a171e` and 7.42:1 at `#22536c`; on the modal box `#235570` 7.18:1, and on the masteries fill `#314f71` 7.52:1 (the panel is that color at 0.6 over the page). Text over band art, over the alt band (`$band-alt`) and over the page image is read against translucent fills the checker does not resolve, so that contrast is a visual review. The `.banner` text and the newsletter input text are `#21262b`, the remap of `#393939`; they sit on off-white or on art, as in the original.
 
 Exempt role: dark `fill-strong` (2.19:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
 
@@ -163,8 +163,8 @@ Each row is a selector the original wrote that the new stylesheet names differen
 
 | Selector and property | Reason |
 |---|---|
-| `#mce-EMAIL { color }` | The newsletter input is `.newsletter__input`; it keeps `#393939` (`neutral` `jet`). |
-| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.button--primary):hover`, `$nav-hover` (`#c1c0c1` at 0.5); the primary `.button` in the nav keeps its own hover. |
+| `#mce-EMAIL { color }` | The newsletter input is `.newsletter__input`; it keeps `#21262b` (`gray` `jet`, the remap of `#393939`). |
+| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.button--primary):hover`, `$nav-hover` (`#a9b2bc` at 0.5, the remap of `#c1c0c1`); the primary `.button` in the nav keeps its own hover. |
 | `input[type=button] { * }` | The site's buttons are `.button` (`button`, `input[type=submit]`); `.button` holds the same colors. |
 | `input[type=button]:hover { * }` | As above, for the hover. |
 | `input[type=button].button__nav--primary { * }` | As above; `.button.button__nav--primary` holds the same colors. |
@@ -173,7 +173,7 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | `input[type=submit]:hover { * }` | As above, for the hover. |
 | `input[type=submit].button__nav--primary { * }` | As above. |
 | `input[type=submit].button__nav--primary:hover { * }` | As above, for the hover. |
-| `.banner__content--byoh .banner__inner { background }` | The element is `.banner__text`; it keeps `$scrim` (`#000000` at 0.4) from `$small-screen` up. |
+| `.banner__content--byoh .banner__inner { background }` | The element is `.banner__text`; it keeps `$scrim` (`#21262b` at 0.4, the remap of `#000000`) from `$small-screen` up. |
 | `.banner__content--deck .banner__inner { background }` | As above. |
 | `.banner__content--resource .banner__inner { background }` | As above. |
 | `.banner__content--team .banner__inner { background }` | As above. |
@@ -184,22 +184,42 @@ Each row is a selector the original wrote that the new stylesheet names differen
 | `.banner__content--team .banner__inner { text-shadow }` | As above. |
 | `.banner__content--twitch .banner__inner { text-shadow }` | As above. |
 | `body { background }` | Removed at the person's request (2026-12-05): the left-to-right body gradient drew a hard line at 100vh through the html background image. |
-| `.button { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `.button { color }` | `.button` takes `color(gray, light)` (`#f0f2f3`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
 | `.button:hover { color }` | As above, for the hover. |
 | `.button.button__nav--primary { background }` | The primary nav link is `.button--primary`; it holds `#42688c` as `background-color`. |
 | `.button.button__nav--primary { border-color }` | As above, for the border. |
 | `.button.button__nav--primary:hover { background }` | `.button--primary:hover` holds `#4a759d` as `background-color`. |
 | `.button.button__nav--primary:hover { border-color }` | As above, for the border. |
-| `.button.button__nav--primary:hover { color }` | `.button--primary:hover` keeps `#ffffff`. |
+| `.button.button__nav--primary:hover { color }` | `.button--primary:hover` holds `#f0f2f3`, the remap of `#ffffff`. |
 | `.button:hover { border-color }` | `.button:hover` holds `#cd4b4a` in its `border` shorthand. |
 | `.footer { background }` | The footer is `.footer-container`; it holds the same gradient as `background-image`. |
 | `.footer { border-top }` | The footer is `.footer-container`; it holds the same border. |
 | `.header { background }` | The header is `.header-container`; it holds the same gradient as `background-image`. |
 | `.header { border-bottom }` | The header is `.header-container`; it holds the same border. |
-| `.header { color }` | The header is `.header-container`, which declares no color; its links are `.button` (`#f3f6fa`). |
+| `.header { color }` | The header is `.header-container`, which declares no color; its links are `.button` (`#f0f2f3`). |
 | `a { border-bottom }` | Anchors carry no `border-bottom` (owner decision). |
-| `a:hover { border-color }` | As above; the hover keeps `#abc0dc` as its `color`. |
+| `a:hover { border-color }` | As above; the hover keeps `#a9b2bc`, the remap of `#abc0dc`, as its `color`. |
 | `.header.header--alt { background }` | The home page header is the pack `.header-container` gradient; the original passed `headerClass="header--alt"` for a flat `#163545` (owner, 2026-12-14). |
+
+## 3.6 Color remap
+
+Each row is an original color the new stylesheet holds as another value; the audit reads the original as the new value.
+
+| Original | New | Reason |
+|---|---|---|
+| `#f3f6fa` | `#f0f2f3` | `gray` `light` of the gray palette the sites share (owner, 2026-12-14). |
+| `#b8c4d0` | `#a9b2bc` | `gray` `mild` of the gray palette the sites share (owner, 2026-12-14). |
+| `#566677` | `#5a6877` | `gray` `mid` of the gray palette the sites share (owner, 2026-12-14). |
+| `#2a3d4d` | `#434c56` | `gray` `dark` of the gray palette the sites share (owner, 2026-12-14). |
+| `#163545` | `#21262b` | `gray` `jet` of the gray palette the sites share (owner, 2026-12-14). |
+| `#e8eef4` | `#f0f2f3` | `neutral` `light` is `gray` `light` (owner, 2026-12-14). |
+| `#dad9db` | `#f0f2f3` | `neutral` `mild` is `gray` `light` (owner, 2026-12-14). |
+| `#abc0dc` | `#a9b2bc` | `neutral` `pale-dark`, the link hover, is `gray` `mild` (owner, 2026-12-14). |
+| `#c1c0c1` | `#a9b2bc` | `neutral` `straight` is `gray` `mild` (owner, 2026-12-14). |
+| `#7c8081` | `#5a6877` | `neutral` `dark` is `gray` `mid` (owner, 2026-12-14). |
+| `#393939` | `#21262b` | `neutral` `jet` is `gray` `jet` (owner, 2026-12-14). |
+| `#000000` | `#21262b` | `mono` `ink` is `gray` `jet` (owner, 2026-12-14). |
+| `#ffffff` | `#f0f2f3` | `mono` `paper` is `gray` `light` (owner, 2026-12-14: off-white in place of pure white). |
 
 ## 4.3 Image mixins
 

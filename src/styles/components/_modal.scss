@@ -19,7 +19,7 @@
 // open (utils/modal.ts opens it); the page behind the modal is the solid
 // darkest brand fill, over the html image.
 body.tingle-enabled {
-  background: color(brand, darkest) !important;
+  background: color(primary, darkest) !important;
 }
 
 .tingle-modal--video .tingle-modal-box__content {
@@ -30,7 +30,7 @@ body.tingle-enabled {
 .tingle-modal-box {
   @include theme-dark;
 
-  background-color: color(brand, dark);
+  background-color: color(primary, dark);
   color: color(gray, light);
   max-width: 800px;
 }
