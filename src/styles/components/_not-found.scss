@@ -1,12 +1,23 @@
 @use '../utilities' as *;
 
-// Centered in .main-container, which is position: relative.
+// The 404 notice: a bordered circle centered in .main-container, which is position: relative.
 .not-found {
+  align-items: center;
+  background-color: theme(surface);
+  border: 2px solid theme(border);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 300px;
+  justify-content: center;
+  left: 50%;
+  padding: $space-md;
   position: absolute;
-  top: 50%;
   text-align: center;
-  transform: translateY(-50%);
-  width: 100%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
 
   .button {
     margin-top: $space-md;

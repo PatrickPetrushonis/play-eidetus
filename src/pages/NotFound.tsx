@@ -1,11 +1,9 @@
 const NotFound = () => (
   <div className="content">
     <div className="not-found">
-      <h2>Oops! Looks like you are lost!</h2>
-      <h3>Use the back button or click below.</h3>
-      <a href="/" className="button button--secondary">
-        Take me home
-      </a>
+      <h1>404</h1>
+      <h3>Level not found.</h3>
+      <a href="/">Return to the homepage</a>
     </div>
   </div>
 );
