@@ -15,7 +15,7 @@ const Home = () => (
 
       <div className="banner__overlay">
         <h1 className="banner__logo">
-          <img src="/img/header-default.png" alt="Eidetus" />
+          <img src="/img/header-default.webp" alt="Eidetus" />
         </h1>
 
         <div className="banner__overlay--button-container">
@@ -35,7 +35,7 @@ const Home = () => (
     </div>
 
     <div className="banner__full-width banner__full-width--video-footer">
-      <img src="/img/banner-video.png" alt="" />
+      <img src="/img/banner-video.webp" alt="" />
       <h2 className="text-upper">Remember your power</h2>
     </div>
 
@@ -43,7 +43,7 @@ const Home = () => (
       <div id="intro" className="content__container content__container--narrow">
         <div className="flex-content">
           <div className="flex__large--3">
-            <img className="content__brand" src="/img/branding-eidetus.jpg" alt="Eidetus" />
+            <img className="content__brand" src="/img/branding-eidetus.webp" alt="Eidetus" />
           </div>
           <div className="flex__large--9">
             <p className="center">
@@ -61,7 +61,7 @@ const Home = () => (
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img src="/img/branding-steam-dark.jpg" alt="Steam" />
+                <img src="/img/branding-steam-dark.webp" alt="Steam" />
               </a>
             </div>
           </div>
@@ -144,7 +144,7 @@ const Home = () => (
 
               <div className="flex__large--6">
                 <div className="content__image">
-                  <img src="/img/how-to-play_skills.png" alt="" />
+                  <img src="/img/how-to-play_skills.webp" alt="" />
                 </div>
               </div>
             </div>
@@ -173,7 +173,7 @@ const Home = () => (
 
               <div className="flex__large--6">
                 <div className="content__image">
-                  <img src="/img/how-to-play_resources.png" alt="" />
+                  <img src="/img/how-to-play_resources.webp" alt="" />
                 </div>
               </div>
             </div>
@@ -201,7 +201,7 @@ const Home = () => (
 
               <div className="flex__large--6">
                 <div className="content__image">
-                  <img src="/img/how-to-play_victory.png" alt="" />
+                  <img src="/img/how-to-play_victory.webp" alt="" />
                 </div>
               </div>
             </div>
@@ -246,7 +246,7 @@ const Home = () => (
 
           <div className="flex__large--12 marg-bottom-0">
             <div className="content__image">
-              <img src="/img/story.png" alt="" />
+              <img src="/img/story.webp" alt="" />
             </div>
           </div>
         </div>
